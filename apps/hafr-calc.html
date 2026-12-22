@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>Geo. Mohamed Shams — حاسبة الحفر والردم</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Noto Naskh Arabic","Droid Arabic Naskh","Segoe UI",Tahoma,system-ui,sans-serif;
+  background:#eef2f6; color:#0f172a; font-size:16px; line-height:1.55;
+  padding-bottom:26px; -webkit-text-size-adjust:100%;
+}
+header{
+  background:linear-gradient(155deg,#10796f 0%,#0a4f49 100%);
+  color:#fff; padding:15px 16px 14px; padding-top:calc(15px + env(safe-area-inset-top));
+  display:flex; align-items:center; gap:11px;
+}
+header .logo{width:40px;height:40px;flex:0 0 40px;background:rgba(255,255,255,.14);border-radius:11px;display:flex;align-items:center;justify-content:center}
+header h1{font-size:15px;margin:0;font-weight:700;line-height:1.45}
+header h1 .bn{unicode-bidi:isolate;direction:ltr;font-family:"Segoe UI",Roboto,system-ui,sans-serif;letter-spacing:.2px;white-space:nowrap}
+header h1 .nm{white-space:nowrap}
+header p{margin:2px 0 0;font-size:11px;opacity:.8}
+nav.tabs{display:flex;background:#fff;border-bottom:1px solid #dde5ee;position:sticky;top:0;z-index:20;padding:6px 6px 0;gap:2px}
+nav.tabs button{
+  flex:1;border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:700;
+  color:#64748b;padding:10px 2px 9px;border-radius:10px 10px 0 0;cursor:pointer;line-height:1.2;
+  border-bottom:2.5px solid transparent;
+}
+nav.tabs button.on{color:#0f766e;border-bottom-color:#0f766e;background:#eef7f5}
+main{padding:12px 12px 0;max-width:620px;margin:0 auto}
+section.tab{display:none}
+section.tab.on{display:block}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:15px;padding:13px 13px 4px;margin-bottom:12px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.card h2{font-size:13.5px;margin:0 0 11px;color:#0b4f4a;font-weight:700;display:flex;align-items:center;gap:8px}
+.card h2 .ic{width:26px;height:26px;border-radius:8px;background:#eef7f5;color:#0f766e;display:inline-flex;align-items:center;justify-content:center;flex:0 0 26px}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:13px;color:#334155;margin-bottom:5px;font-weight:600}
+.field .hint{display:block;font-size:11px;color:#64748b;font-weight:400;margin-top:2px}
+.inp{position:relative}
+.inp input{
+  width:100%;font:inherit;font-size:17px;padding:11px 12px;padding-left:38px;
+  border:1.5px solid #dbe3ec;border-radius:11px;background:#fbfdfe;color:#0f172a;
+  direction:ltr;text-align:right;font-variant-numeric:tabular-nums;
+}
+.inp input:focus{outline:none;border-color:#0f766e;background:#fff;box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+.inp input.bad{border-color:#f0a8a0;background:#fff8f7}
+.inp .u{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:12px;color:#94a3b8;pointer-events:none;font-weight:600}
+.row{display:flex;gap:9px}
+.row .field{flex:1;min-width:0}
+.seg{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 11px}
+.seg label{
+  flex:1 1 40%;min-width:74px;text-align:center;padding:9px 4px;border-radius:10px;
+  border:1.5px solid #dbe3ec;background:#fbfdfe;font-size:13px;font-weight:600;color:#334155;cursor:pointer;
+}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label.sel{background:#0f766e;border-color:#0f766e;color:#fff}
+.seg label span{display:block}
+.hiline{background:#eef7f5;border:1px solid #cfe7e2;border-radius:10px;padding:9px 12px;margin:0 0 11px;display:flex;justify-content:space-between;align-items:center}
+.hiline .k{font-size:12.5px;color:#0b4f4a;font-weight:600}
+.hiline .v{font-size:19px;font-weight:700;color:#0b4f4a;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.tblwrap{background:#fff;border:1px solid #e2e8f0;border-radius:15px;overflow:hidden;margin-bottom:12px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.tblwrap .hd{padding:11px 13px 9px;border-bottom:1px solid #eef2f6}
+.tblwrap .hd .t{font-size:13.5px;font-weight:700;color:#0b4f4a;display:block}
+.tblwrap .hd span#tblInfo{display:block;font-size:11px;color:#94a3b8;font-weight:600;margin-top:2px}
+table{width:100%;border-collapse:collapse}
+thead th{background:#f4f9f8;color:#0b4f4a;font-size:11.5px;font-weight:700;padding:9px 4px;text-align:center;border-bottom:1px solid #d7e6e3}
+tbody td{padding:11px 4px;text-align:center;border-bottom:1px solid #f1f5f9;font-variant-numeric:tabular-nums;font-size:15px}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even) td{background:#fbfdfd}
+tbody td.idx{color:#0f766e;font-weight:700;font-size:14px}
+tbody td.num{direction:ltr;unicode-bidi:isolate;font-weight:700;color:#0b3b36;font-size:16px}
+tbody td small{font-size:10px;color:#94a3b8;font-weight:600;margin-inline-start:3px}
+tbody tr.endrow td{background:#eef7f5 !important}
+tbody tr.bad td{background:#fdecea !important}
+.tag{display:inline-block;background:#0f766e;color:#fff;border-radius:5px;font-size:9px;padding:1px 5px;margin-inline-start:4px;font-weight:700;vertical-align:middle}
+tbody tr.bad td.num{color:#b3261e}
+.warn{background:#fdecea;border:1px solid #f5b5ae;color:#7f1d1d;border-radius:11px;padding:10px 11px;font-size:13px;margin:0 0 12px;font-weight:600;display:flex;gap:8px;align-items:flex-start;line-height:1.6}
+.warn .i{flex:0 0 auto;font-size:14px}
+.ok{background:#e8f7f1;border:1px solid #b7e4d3;color:#0b6b4f;border-radius:11px;padding:9px 11px;font-size:12.5px;margin:0 0 12px;font-weight:600}
+.reslist{list-style:none;margin:0;padding:0}
+.reslist li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px dashed #e2e8f0;font-size:14px}
+.reslist li:last-child{border-bottom:0}
+.reslist .k{color:#41556b}
+.reslist .v{font-weight:700;color:#0b3b36;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
+.reslist li.total .v{font-size:16px;color:#0b4f4a}
+.reslist li.dim .v{color:#64748b;font-weight:600}
+.btns{display:flex;gap:9px;margin:2px 0 14px}
+.btns button{flex:1;font:inherit;font-size:13.5px;font-weight:700;padding:12px 8px;border-radius:11px;border:1.5px solid #0f766e;background:#fff;color:#0f766e;cursor:pointer}
+.btns button.primary{background:#0f766e;color:#fff}
+.btns button:active{opacity:.82}
+details{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:9px 12px;margin-bottom:12px}
+details summary{font-size:12.5px;font-weight:700;color:#334155;cursor:pointer}
+details .f{font-size:12.5px;color:#41556b;margin-top:7px;line-height:1.9}
+details .f code{background:#eef2f6;border-radius:5px;padding:1px 6px;direction:ltr;display:inline-block;font-family:monospace;font-size:12px}
+.about{background:#fff;border:1px solid #e2e8f0;border-radius:15px;padding:13px;margin:2px 0 10px;text-align:center;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.about .ttl{font-size:11px;color:#64748b;font-weight:700;letter-spacing:.3px;margin-bottom:5px}
+.about .aname{font-size:15px;font-weight:700;color:#0b4f4a}
+.about .atel{display:inline-block;margin-top:6px;font-size:17px;font-weight:700;color:#0f766e;text-decoration:none;direction:ltr;unicode-bidi:isolate;letter-spacing:.6px;background:#eef7f5;border:1px solid #c9e6e0;border-radius:10px;padding:5px 13px;font-variant-numeric:tabular-nums}
+.about .sadaqa{margin-top:11px;font-size:13.5px;font-weight:700;color:#0b4f4a;background:#eef7f5;border:1px solid #c9e6e0;border-radius:11px;padding:9px 11px;line-height:1.75}
+.about .ihda{font-size:12px;color:#41556b;margin-top:8px;font-weight:600}
+.about .meta{font-size:11px;color:#64748b;margin-top:9px;line-height:1.7}
+.toast{position:fixed;bottom:22px;right:50%;transform:translateX(50%) translateY(20px);background:#0f172a;color:#fff;font-size:13px;padding:10px 18px;border-radius:30px;opacity:0;pointer-events:none;transition:.22s;z-index:50}
+.toast.show{opacity:.95;transform:translateX(50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round">
+      <path d="M3 20h18"/><path d="M6 20V7"/><path d="M4.6 7h2.8"/>
+      <path d="M10 20v-5h7v5"/><path d="M12 20v-2.4h3V20"/>
+    </svg>
+  </div>
+  <div>
+    <h1><span class="bn">Geo. Mohamed Shams&nbsp;—</span> <span class="nm">حاسبة الحفر والردم</span></h1>
+    <p>جدول قراءات القامة على ميل · كميات الحفر والردم</p>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button id="tb0" class="on" onclick="showTab(0)">جدول القراءات</button>
+  <button id="tb1" onclick="showTab(1)">حفر وردم</button>
+</nav>
+
+<main>
+
+<section id="tab0" class="tab on">
+
+  <div class="card">
+    <h2>
+      <span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18"/><path d="M8 6h4M8 10h4M8 14h4M8 18h4"/></svg></span>
+      المحطة
+    </h2>
+    <div class="seg">
+      <label class="sel"><input type="radio" name="smode" value="bm" checked onchange="refresh()"><span>من الروبير</span></label>
+      <label><input type="radio" name="smode" value="hi" onchange="refresh()"><span>HI مباشرة</span></label>
+    </div>
+    <div class="row" id="box-bm">
+      <div class="field">
+        <label for="bm">منسوب الروبير (BM)</label>
+        <div class="inp"><input id="bm" type="text" inputmode="decimal" value="10.000"><span class="u">م</span></div>
+      </div>
+      <div class="field">
+        <label for="bs">القراءة على الروبير (BS)</label>
+        <div class="inp"><input id="bs" type="text" inputmode="decimal" value="1.500"><span class="u">م</span></div>
+      </div>
+    </div>
+    <div class="field" id="box-hi" style="display:none">
+      <label for="hiIn">منسوب سطح الميزان (HI)</label>
+      <div class="inp"><input id="hiIn" type="text" inputmode="decimal" value="11.500"><span class="u">م</span></div>
+    </div>
+    <div class="hiline"><span class="k">منسوب سطح الميزان (HI)</span><span class="v" id="hiOut">—</span></div>
+    <div class="field">
+      <label for="staff">طول القامة<span class="hint">للتحذير لو القراءة أطول منها — افتراضي 5.000</span></label>
+      <div class="inp"><input id="staff" type="text" inputmode="decimal" value="5.000"><span class="u">م</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>
+      <span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-8 4 5 3-4 5 7"/></svg></span>
+      الميل والمسافة
+    </h2>
+    <div class="row">
+      <div class="field">
+        <label for="start">منسوب البداية</label>
+        <div class="inp"><input id="start" type="text" inputmode="decimal" value="8.500"><span class="u">م</span></div>
+      </div>
+      <div class="field">
+        <label for="slope">نسبة الميل</label>
+        <div class="inp"><input id="slope" type="text" inputmode="decimal" value="1.00"><span class="u">%</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="dist">المسافة</label>
+        <div class="inp"><input id="dist" type="text" inputmode="decimal" value="10.00"><span class="u">م</span></div>
+      </div>
+      <div class="field">
+        <label for="step">القراءة كل</label>
+        <div class="inp"><input id="step" type="text" inputmode="decimal" value="2.00"><span class="u">م</span></div>
+      </div>
+    </div>
+    <div class="seg">
+      <label class="sel"><input type="radio" name="dir" value="down" checked onchange="refresh()"><span>هبوط</span></label>
+      <label><input type="radio" name="dir" value="up" onchange="refresh()"><span>صعود</span></label>
+    </div>
+  </div>
+
+  <div id="warnBox"></div>
+
+  <div class="tblwrap">
+    <div class="hd"><span class="t">جدول القراءات</span><span id="tblInfo">—</span></div>
+    <table>
+      <thead>
+        <tr><th>النقطة</th><th>المسافة (م)</th><th>المنسوب (م)</th><th>القراءة (م)</th></tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="btns">
+    <button class="primary" onclick="copyTable()">نسخ الجدول</button>
+    <button onclick="resetTab(0)">تصفير</button>
+  </div>
+
+  <details>
+    <summary>المعادلات</summary>
+    <div class="f">
+      <div>منسوب سطح الميزان: <code>HI = BM + BS</code></div>
+      <div>عدد القراءات: <code>floor(المسافة ÷ الخطوة) + 1</code>، ولو فيه باقي يتضاف صف عند نهاية المسافة</div>
+      <div>منسوب النقطة: <code>L = منسوب البداية − (الميل٪ ÷ 100 × المسافة)</code> في الهبوط، و+ في الصعود</div>
+      <div>القراءة على القامة: <code>R = HI − L</code></div>
+    </div>
+  </details>
+</section>
+
+<section id="tab1" class="tab">
+  <div class="card" style="background:linear-gradient(150deg,#10796f,#0a4f49);border:0;padding:15px 15px 14px;margin-bottom:12px">
+    <div style="color:#fff;font-size:12.5px;opacity:.88">حجم الردم المطلوب</div>
+    <div style="color:#fff;font-size:34px;font-weight:700;direction:ltr;unicode-bidi:isolate;text-align:right;font-variant-numeric:tabular-nums"><span id="o3-fill">—</span><span style="font-size:14px;opacity:.85;margin-inline-start:6px">م³</span></div>
+  </div>
+  <div id="w3"></div>
+
+  <div class="card">
+    <h2>
+      <span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h18"/><path d="M6 8v10h12V8"/><path d="M9 12h6"/></svg></span>
+      الخندق
+    </h2>
+    <div class="row">
+      <div class="field">
+        <label for="len">الطول</label>
+        <div class="inp"><input id="len" type="text" inputmode="decimal" value="50.00"><span class="u">م</span></div>
+      </div>
+      <div class="field">
+        <label for="bw">عرض القاع</label>
+        <div class="inp"><input id="bw" type="text" inputmode="decimal" value="0.80"><span class="u">م</span></div>
+      </div>
+    </div>
+    <div class="seg">
+      <label class="sel"><input type="radio" name="dmode" value="direct" checked onchange="refresh()"><span>العمق مباشرة</span></label>
+      <label><input type="radio" name="dmode" value="levels" onchange="refresh()"><span>من المناسيب</span></label>
+    </div>
+    <div id="box3-depth">
+      <div class="field">
+        <label for="depth">عمق الحفر</label>
+        <div class="inp"><input id="depth" type="text" inputmode="decimal" value="1.600"><span class="u">م</span></div>
+      </div>
+    </div>
+    <div id="box3-levels" style="display:none">
+      <div class="row">
+        <div class="field">
+          <label for="gl">منسوب الأرض</label>
+          <div class="inp"><input id="gl" type="text" inputmode="decimal" value="10.000"><span class="u">م</span></div>
+        </div>
+        <div class="field">
+          <label for="il">منسوب القاع</label>
+          <div class="inp"><input id="il" type="text" inputmode="decimal" value="8.400"><span class="u">م</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="field">
+      <label>شكل الجوانب</label>
+      <div class="seg" style="margin-bottom:4px">
+        <label class="sel"><input type="radio" name="sl" value="0" checked onchange="refresh()"><span>رأسية</span></label>
+        <label><input type="radio" name="sl" value="0.5" onchange="refresh()"><span dir="ltr">1:0.5</span></label>
+        <label><input type="radio" name="sl" value="1" onchange="refresh()"><span dir="ltr">1:1</span></label>
+        <label><input type="radio" name="sl" value="1.5" onchange="refresh()"><span dir="ltr">1:1.5</span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>
+      <span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg></span>
+      الماسورة والفرشة
+    </h2>
+    <div class="row">
+      <div class="field">
+        <label for="dia3">القطر الخارجي<span class="hint">مثال: 0.315</span></label>
+        <div class="inp"><input id="dia3" type="text" inputmode="decimal" value="0.315"><span class="u">م</span></div>
+      </div>
+      <div class="field">
+        <label for="bedt">سُمك فرشة الرمل<span class="hint">تحت الماسورة</span></label>
+        <div class="inp"><input id="bedt" type="text" inputmode="decimal" value="0.150"><span class="u">م</span></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="topt">سُمك الردم المختار فوق الماسورة<span class="hint">اختياري — جزء من الردم</span></label>
+      <div class="inp"><input id="topt" type="text" inputmode="decimal" value="0"><span class="u">م</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>
+      <span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16v10H4z"/><path d="M4 12h16"/></svg></span>
+      الكميات
+    </h2>
+    <ul class="reslist">
+      <li class="total"><span class="k">حجم الحفر</span><span class="v" id="o3-exc">—</span></li>
+      <li><span class="k">إزاحة الماسورة</span><span class="v" id="o3-pipe">—</span></li>
+      <li><span class="k">حجم فرشة الرمل</span><span class="v" id="o3-bed">—</span></li>
+      <li class="total"><span class="k">حجم الردم</span><span class="v" id="o3-fill2">—</span></li>
+      <li class="dim"><span class="k">منه: طبقة فوق الماسورة</span><span class="v" id="o3-top">—</span></li>
+      <li class="dim"><span class="k">منه: باقي الردم</span><span class="v" id="o3-rest">—</span></li>
+      <li class="dim"><span class="k">عمق الحفر المستخدم</span><span class="v" id="o3-dep">—</span></li>
+      <li class="dim"><span class="k">عرض الخندق عند السطح</span><span class="v" id="o3-topw">—</span></li>
+    </ul>
+  </div>
+
+  <div class="btns">
+    <button class="primary" onclick="copyEarth()">نسخ الكميات</button>
+    <button onclick="resetTab(1)">تصفير</button>
+  </div>
+</section>
+
+<div class="about">
+  <div class="ttl">عن البرنامج</div>
+  <div class="aname">م. محمد شمس الدين — مساحة</div>
+  <a class="atel" href="tel:01006258567">01006258567</a>
+  <div class="sadaqa">هذا البرنامج خالص لوجه الله تعالى — مجاني لكل من يحتاجه</div>
+  <div class="ihda">إهداء من م. محمد شمس الدين — 01006258567</div>
+  <div class="meta">Geo. Mohamed Shams — حاسبة الحفر والردم · إصدار 3.1<br>يعمل بدون إنترنت · القياسات بالمتر والناتج بالمتر المكعب</div>
+</div>
+
+</main>
+<div class="toast" id="toast"></div>
+<script>
+var cur = 0;
+
+function $(id){ return document.getElementById(id); }
+
+function num(id){
+  var el = $(id);
+  if(!el) return null;
+  var s = (el.value || '').trim();
+  if(s === ''){ el.className = ''; return null; }
+  s = s.replace(/[\u0660-\u0669]/g, function(d){ return String.fromCharCode(d.charCodeAt(0) - 0x0660 + 48); })
+       .replace(/[\u06F0-\u06F9]/g, function(d){ return String.fromCharCode(d.charCodeAt(0) - 0x06F0 + 48); })
+       .replace(/[\u066B\u060C,\u066C]/g, '.')
+       .replace(/\s/g, '');
+  var n = Number(s);
+  if(!isFinite(n)){ el.className = 'bad'; return null; }
+  el.className = '';
+  return n;
+}
+
+function f3(n){ return (n === null || !isFinite(n)) ? '—' : (Math.round(n * 1000) / 1000).toFixed(3); }
+function f2(n){ return (n === null || !isFinite(n)) ? '—' : (Math.round(n * 100) / 100).toFixed(2); }
+
+function showTab(i){
+  cur = i;
+  for(var k = 0; k < 2; k++){
+    $('tab' + k).className = 'tab' + (k === i ? ' on' : '');
+    $('tb' + k).className = (k === i ? 'on' : '');
+  }
+  if(window.Android && window.Android.setTab) window.Android.setTab(i);
+  window.scrollTo(0, 0);
+  refresh();
+}
+
+function syncSeg(){
+  var groups = ['smode', 'dir', 'dmode', 'sl'];
+  for(var g = 0; g < groups.length; g++){
+    var ins = document.querySelectorAll('input[name=' + groups[g] + ']');
+    for(var i = 0; i < ins.length; i++){ ins[i].parentNode.className = ins[i].checked ? 'sel' : ''; }
+  }
+}
+
+function warn(html){ return '<div class="warn"><span class="i">⚠</span><span>' + html + '</span></div>'; }
+
+function cntWord(n){
+  if(n === 1) return 'قراءة واحدة';
+  if(n === 2) return 'قراءتان';
+  if(n >= 3 && n <= 10) return n + ' قراءات';
+  return n + ' قراءة';
+}
+
+var lastRows = [], lastInfo = {};
+
+function calcTable(){
+  var smode = document.querySelector('input[name=smode]:checked').value;
+  var hi = null;
+  if(smode === 'bm'){
+    var bm = num('bm'), bs = num('bs');
+    $('box-bm').style.display = 'flex';
+    $('box-hi').style.display = 'none';
+    if(bm !== null && bs !== null) hi = bm + bs;
+  } else {
+    $('box-bm').style.display = 'none';
+    $('box-hi').style.display = 'block';
+    hi = num('hiIn');
+  }
+  $('hiOut').textContent = (hi === null ? '—' : f3(hi) + ' م');
+
+  var start = num('start'), slope = num('slope'), dist = num('dist'), step = num('step'), staff = num('staff');
+  var up = document.querySelector('input[name=dir]:checked').value === 'up';
+  if(staff === null || staff <= 0) staff = 5;
+
+  var ok = (hi !== null) && (start !== null) && (slope !== null) && (dist !== null && dist > 0) && (step !== null && step > 0);
+
+  var rows = [], badNeg = [], badLong = [], hasEnd = false;
+  if(ok){
+    var sign = up ? 1 : -1;
+    var nFull = Math.floor(dist / step) + 1;
+    if(nFull > 300){ nFull = 300; }
+    for(var i = 0; i < nFull; i++){
+      var d = i * step;
+      var lvl = start + sign * (slope / 100) * d;
+      rows.push({d: d, lvl: lvl, read: hi - lvl, end: false});
+    }
+    var lastD = rows[rows.length - 1].d;
+    if(dist - lastD > 0.001){
+      var lvlEnd = start + sign * (slope / 100) * dist;
+      rows.push({d: dist, lvl: lvlEnd, read: hi - lvlEnd, end: true});
+      hasEnd = true;
+    }
+    for(var j = 0; j < rows.length; j++){
+      rows[j].i = j + 1;
+      if(rows[j].read < 0) badNeg.push(rows[j].i);
+      else if(rows[j].read > staff) badLong.push(rows[j].i);
+    }
+  }
+
+  var html = '';
+  for(var k = 0; k < rows.length; k++){
+    var r = rows[k];
+    var cls = (r.read < 0 || r.read > staff) ? ' class="bad"' : (r.end ? ' class="endrow"' : '');
+    html += '<tr' + cls + '><td class="idx">' + r.i + '</td>' +
+            '<td class="num">' + f2(r.d) + (r.end ? '<span class="tag">نهاية</span>' : '') + '</td>' +
+            '<td class="num">' + f3(r.lvl) + '</td>' +
+            '<td class="num">' + f3(r.read) + '</td></tr>';
+  }
+  if(!html) html = '<tr><td colspan="4" style="color:#94a3b8;font-size:13px;padding:16px">كمّل البيانات فوق</td></tr>';
+  $('tbody').innerHTML = html;
+
+  $('tblInfo').textContent = ok ? (cntWord(rows.length) + ' · كل ' + f2(step) + ' م' + (hasEnd ? ' · آخر صف عند نهاية المسافة' : '')) : '—';
+
+  var w = '';
+  if(badNeg.length) w += warn('<b>' + (badNeg.length === 1 ? 'قراءة سالبة واحدة' : badNeg.length + ' قراءات سالبة') + '</b> عند النقطة ' + badNeg.join('، ') + '.<br>النقطة أعلى من سطح الميزان — لازم تغيير المحطة.');
+  if(badLong.length) w += warn('<b>' + (badLong.length === 1 ? 'قراءة واحدة أطول من القامة' : badLong.length + ' قراءات أطول من القامة') + ' (' + f3(staff) + ' م)</b> عند النقطة ' + badLong.join('، ') + ' — قرّب المسافة أو غيّر المحطة.');
+  if(ok && !badNeg.length && !badLong.length) w += '<div class="ok">كل القراءات في المدى — جاهزة للشغل.</div>';
+  $('warnBox').innerHTML = w;
+
+  lastRows = rows;
+  lastInfo = {hi: hi, start: start, slope: slope, dist: dist, n: rows.length, step: step, up: up, staff: staff, ok: ok, hasEnd: hasEnd};
+  return lastInfo;
+}
+
+function calcEarth(){
+  var L = num('len'), b = num('bw'), dia = num('dia3'), bedt = num('bedt'), topt = num('topt');
+  var dmode = document.querySelector('input[name=dmode]:checked').value;
+  var s = Number(document.querySelector('input[name=sl]:checked').value);
+  $('box3-depth').style.display = (dmode === 'direct') ? 'block' : 'none';
+  $('box3-levels').style.display = (dmode === 'levels') ? 'flex' : 'none';
+
+  var h = null, gl = null, il = null;
+  if(dmode === 'direct') h = num('depth');
+  else { gl = num('gl'); il = num('il'); if(gl !== null && il !== null) h = gl - il; }
+  if(bedt === null) bedt = 0;
+  if(topt === null) topt = 0;
+
+  var ok = (L !== null && L > 0) && (b !== null && b > 0) && (h !== null && h > 0) && (dia !== null && dia >= 0);
+  var exc = null, pipe = null, bed = null, fill = null, topL = null, rest = null, topW = null;
+  if(ok){
+    exc = L * h * (b + s * h);
+    pipe = Math.PI / 4 * dia * dia * L;
+    bed = b * L * bedt;
+    fill = exc - pipe - bed;
+    topL = (topt > 0) ? b * L * topt : 0;
+    rest = fill - topL;
+    topW = b + 2 * s * h;
+  }
+
+  $('o3-fill').textContent = (fill === null ? '—' : f2(fill));
+  $('o3-exc').textContent = (exc === null ? '—' : f2(exc) + ' م³');
+  $('o3-pipe').textContent = (pipe === null ? '—' : f2(pipe) + ' م³');
+  $('o3-bed').textContent = (bed === null ? '—' : f2(bed) + ' م³');
+  $('o3-fill2').textContent = (fill === null ? '—' : f2(fill) + ' م³');
+  $('o3-top').textContent = (topL === null ? '—' : f2(topL) + ' م³');
+  $('o3-rest').textContent = (rest === null ? '—' : f2(rest) + ' م³');
+  $('o3-dep').textContent = (h === null ? '—' : f3(h) + ' م');
+  $('o3-topw').textContent = (topW === null ? '—' : f3(topW) + ' م');
+
+  var w = '';
+  if(ok){
+    if(fill < 0) w += warn('الردم سالب (' + f2(fill) + ' م³) — الماسورة والفرشة أكبر من الحفر، راجع الأبعاد.');
+    if(h < bedt + dia) w += warn('عمق الخندق أقل من (الفرشة + القطر): العمق ' + f3(h) + ' م والمطلوب على الأقل ' + f3(bedt + dia) + ' م.');
+    if(topt > 0 && fill > 0 && topL > fill) w += warn('طبقة الردم المختار أكبر من إجمالي الردم — قلّل السُمك.');
+    if(bedt === 0) w += '<div class="ok">سُمك الفرشة صفر — مفيش رمل تحت الماسورة.</div>';
+  }
+  $('w3').innerHTML = w;
+  return {exc:exc, pipe:pipe, bed:bed, fill:fill, topL:topL, rest:rest, h:h, topW:topW, L:L, b:b, dia:dia, bedt:bedt, topt:topt, s:s};
+}
+
+function refresh(){
+  syncSeg();
+  if(cur === 0) calcTable(); else calcEarth();
+  saveState();
+}
+
+function copyTable(){
+  var info = calcTable();
+  if(!info.ok){ toast('كمّل البيانات الأول'); return; }
+  var t = 'جدول قراءات القامة\n';
+  t += 'HI = ' + f3(info.hi) + ' م · منسوب البداية = ' + f3(info.start) + ' م · الميل = ' + f3(info.slope) + '% ' + (info.up ? 'صعود' : 'هبوط') + '\n';
+  t += 'المسافة = ' + f2(info.dist) + ' م · كل ' + f2(info.step) + ' م · ' + info.n + ' قراءة\n\n';
+  t += 'النقطة\tالمسافة (م)\tالمنسوب (م)\tالقراءة (م)\tملاحظة\n';
+  for(var i = 0; i < lastRows.length; i++){
+    var r = lastRows[i];
+    t += r.i + '\t' + f2(r.d) + '\t' + f3(r.lvl) + '\t' + f3(r.read) + '\t' + (r.end ? 'نهاية' : '') + '\n';
+  }
+  t += '\nGeo. Mohamed Shams — حاسبة الحفر والردم';
+  doCopy(t);
+}
+
+function copyEarth(){
+  var r = calcEarth();
+  var t = 'كميات الحفر والردم\n';
+  t += 'الطول = ' + f2(r.L) + ' م · عرض القاع = ' + f2(r.b) + ' م · العمق = ' + f3(r.h) + ' م\n';
+  t += 'القطر الخارجي = ' + f3(r.dia) + ' م · الفرشة = ' + f3(r.bedt) + ' م\n';
+  t += 'حجم الحفر = ' + f2(r.exc) + ' م³\n';
+  t += 'إزاحة الماسورة = ' + f2(r.pipe) + ' م³\n';
+  t += 'حجم الفرشة = ' + f2(r.bed) + ' م³\n';
+  t += 'حجم الردم = ' + f2(r.fill) + ' م³\n';
+  if(r.topL > 0) t += 'منه طبقة فوق الماسورة = ' + f2(r.topL) + ' م³ · الباقي = ' + f2(r.rest) + ' م³\n';
+  t += '\nGeo. Mohamed Shams — حاسبة الحفر والردم';
+  doCopy(t);
+}
+
+function doCopy(txt){
+  var done = false;
+  try{ if(window.Android && window.Android.copy){ window.Android.copy(txt); done = true; } }catch(e){}
+  if(!done){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      done = true;
+    }catch(e2){ done = false; }
+  }
+  toast(done ? 'تم النسخ — جاهز للواتساب أو الإكسل' : 'مش قادر ينسخ على الجهاز ده');
+}
+
+function toast(msg){
+  var t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast show';
+  clearTimeout(t._h);
+  t._h = setTimeout(function(){ t.className = 'toast'; }, 2000);
+}
+
+function resetTab(i){
+  var ids = (i === 0)
+    ? ['bm', 'bs', 'hiIn', 'start', 'slope', 'dist', 'step', 'staff']
+    : ['len', 'bw', 'depth', 'gl', 'il', 'dia3', 'bedt', 'topt'];
+  for(var k = 0; k < ids.length; k++) $(ids[k]).value = '';
+  refresh();
+  toast('اتصفّرت');
+}
+
+function saveState(){
+  try{
+    var o = {}, all = document.querySelectorAll('input[type=text]');
+    for(var i = 0; i < all.length; i++){ if(!all[i].readOnly && all[i].id) o[all[i].id] = all[i].value; }
+    o._smode = document.querySelector('input[name=smode]:checked').value;
+    o._dir = document.querySelector('input[name=dir]:checked').value;
+    o._dmode = document.querySelector('input[name=dmode]:checked').value;
+    o._sl = document.querySelector('input[name=sl]:checked').value;
+    localStorage.setItem('surveycalc3', JSON.stringify(o));
+  }catch(e){}
+}
+
+function loadState(){
+  try{
+    var raw = localStorage.getItem('surveycalc3');
+    if(!raw) return;
+    var o = JSON.parse(raw);
+    for(var k in o){
+      if(k.charAt(0) === '_') continue;
+      var el = $(k);
+      if(el && !el.readOnly) el.value = o[k];
+    }
+    var pairs = [['smode', o._smode], ['dir', o._dir], ['dmode', o._dmode], ['sl', o._sl]];
+    for(var j = 0; j < pairs.length; j++){
+      if(pairs[j][1]){
+        var el2 = document.querySelector('input[name=' + pairs[j][0] + '][value="' + pairs[j][1] + '"]');
+        if(el2) el2.checked = true;
+      }
+    }
+  }catch(e){}
+}
+
+function handleBack(){
+  if(cur !== 0){ showTab(0); return true; }
+  return false;
+}
+
+document.addEventListener('input', function(ev){
+  if(ev.target && ev.target.type === 'text') refresh();
+}, true);
+
+loadState();
+refresh();
+if(window.Android && window.Android.setTab) window.Android.setTab(0);
+</script>
+</body>
+</html>

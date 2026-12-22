@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Geo. Mohamed Shams - CX-102 Simulator</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CX-102 Simulator">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#232629">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="48x48" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden;
+  background: linear-gradient(160deg, #34383b 0%, #2a2e31 42%, #232629 100%); color: #e8eef2;
+  font-family: "Droid Sans", Roboto, Arial, sans-serif;
+  -webkit-user-select: none; user-select: none;
+  touch-action: manipulation;
+}
+
+/* ---------- stage: the panel, scaled and rotated to fill the screen ---------- */
+#stage {
+  position: absolute; left: 50%; top: 50%;
+  width: 820px; height: 440px;
+  transform-origin: 50% 50%;
+  transform: translate(-50%, -50%);
+}
+
+#panel {
+  position: relative; width: 820px; height: 440px;
+  background: linear-gradient(160deg, #34383b 0%, #2a2e31 42%, #232629 100%);
+  border: 1px solid #101315;
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), inset 0 -2px 6px rgba(0,0,0,.5), 0 10px 26px rgba(0,0,0,.55);
+  overflow: hidden;
+}
+.screw {
+  position: absolute; width: 11px; height: 11px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #6e767c, #2a2f33 70%);
+  box-shadow: inset 0 0 2px #000;
+}
+.screw.a { left: 10px; top: 10px; }
+.screw.b { right: 10px; top: 10px; }
+.screw.c { left: 10px; bottom: 10px; }
+.screw.d { right: 10px; bottom: 10px; }
+
+/* ---------- LCD ---------- */
+#lcd {
+  position: absolute; left: 26px; top: 20px; width: 508px; height: 264px;
+  display: flex; flex-direction: column;
+  background: #c6cabd; color: #16220f;
+  border: 3px solid #15181a; border-radius: 5px;
+  padding: 4px 7px 2px; overflow: hidden;
+  box-shadow: inset 0 0 14px rgba(90,110,70,.55), 0 0 0 1px #454b4f;
+  font-family: "Courier New", "Droid Sans Mono", monospace;
+}
+#lcdhead {
+  display: flex; justify-content: space-between; font-size: 11px; font-weight: bold;
+  letter-spacing: .6px; color: #2c3a22; border-bottom: 1px solid #8b9a7c;
+  padding-bottom: 1px; margin-bottom: 3px;
+}
+#lcd.off { background: #8f9789; box-shadow: inset 0 0 14px rgba(60,70,50,.5), 0 0 0 1px #454b4f; }
+#view { display: block; width: 100%; height: 48px; margin-bottom: 3px; border-radius: 2px; }
+#view.hidden { display: none; }
+#lcdbody { flex: 1; overflow: auto; font-size: 13px; line-height: 1.3; }
+#softrow {
+  display: flex; justify-content: space-between; font-size: 11px; font-weight: bold;
+  border-top: 1px solid #6f7d62; padding-top: 2px; margin-top: 2px; color: #1d2a15;
+}
+#softrow span { flex: 1; text-align: center; overflow: hidden; white-space: nowrap; letter-spacing: .2px; }
+#softrow span + span { border-left: 1px solid #8b9a7c; }
+
+/* LCD text blocks */
+.lrow { display: flex; justify-content: space-between; align-items: baseline; }
+.lrow .lbl { color: #2f3f26; font-size: 13px; }
+.lrow .val { font-weight: bold; letter-spacing: .3px; direction: ltr; unicode-bidi: isolate; }
+.lrow.on { background: #a3b492; }
+.lrow.big .val { font-size: 18px; }
+.lsep { border-top: 1px dashed #7d8c70; margin: 3px 0; }
+.lmenu .mi { padding: 1px 2px; display: flex; align-items: baseline; }
+.lmenu .mi.sel { background: #a3b492; font-weight: bold; }
+.lmenu .num { color: #4a5b3c; flex: 0 0 16px; width: 16px; margin-right: 6px; text-align: right; direction: ltr; unicode-bidi: isolate; }
+.lmenu .txt { flex: 1; }
+.lmenu .val { direction: ltr; unicode-bidi: isolate; font-size: 12px; }
+.ltitle { font-weight: bold; font-size: 13px; color: #223018; margin-bottom: 2px; letter-spacing: .3px; }
+.lnote { font-size: 11.5px; color: #33452a; line-height: 1.35; }
+.lwarn { color: #7a1414; font-weight: bold; }
+.lok { color: #14521a; font-weight: bold; }
+.lhelp { font-size: 11px; color: #3c4d31; }
+.step { font-size: 12px; line-height: 1.45; margin-bottom: 5px; color: #2f3f26; }
+.step b { color: #14521a; margin-left: 3px; }
+.lfoot { margin-top: 10px; padding-top: 4px; border-top: 1px dashed #7d8c70; font-size: 10.5px; color: #3c4d31; text-align: center; }
+.lsum { margin-top: 9px; padding-top: 5px; border-top: 1px dashed #7d8c70; font-size: 11px; color: #2f3f26; line-height: 1.6; }
+.abname { font-size: 14px; font-weight: bold; color: #223018; margin-top: 2px; }
+.abphone { font-family: "Courier New", monospace; font-size: 16px; font-weight: bold; letter-spacing: 1px; color: #16220f; text-align: right; }
+.abfree { margin-top: 6px; font-size: 13px; font-weight: bold; color: #14521a; line-height: 1.6; text-align: center; }
+.abded { font-size: 12px; color: #33452a; text-align: center; margin-top: 2px; }
+.rtlbox { direction: rtl; text-align: right; }
+
+/* ---------- keys ---------- */
+.k {
+  border: 1px solid #15181a; border-radius: 7px;
+  background: linear-gradient(180deg, #e2e2db 0%, #cfcfc7 100%);
+  color: #24282b; font-weight: bold; font-family: inherit;
+  padding: 0; cursor: pointer;
+  box-shadow: 0 2px 0 #0e1113, inset 0 1px 0 rgba(255,255,255,.7);
+}
+.k:active, .k.press { background: #b9b9b1; transform: translateY(2px); box-shadow: 0 0 0 #0e1113; }
+.k.red { background: linear-gradient(180deg, #d2454b 0%, #b32b33 100%); color: #fff; }
+.k.red:active { background: #9d222a; }
+
+/* numeric pad */
+#pad { position: absolute; left: 560px; top: 20px; width: 234px; }
+.krow { display: flex; gap: 9px; margin-bottom: 7px; }
+.krow .k { flex: 1 1 0; height: 42px; font-size: 20px; }
+.krow .k.top { height: 36px; font-size: 12px; letter-spacing: .3px; }
+.krow .k.pwr { background: linear-gradient(180deg, #d2454b 0%, #b32b33 100%); color: #fff; font-size: 16px; }
+.krow .k.pwr:active { background: #9d222a; }
+
+/* function keys under the LCD (red labels on light keys) */
+#fnrow { position: absolute; left: 26px; top: 296px; width: 508px; display: flex; gap: 12px; }
+#fnrow .k {
+  flex: 1 1 0; height: 50px; font-size: 15px; color: #b32b33; letter-spacing: .5px;
+  border-radius: 9px;
+}
+/* small key row */
+#smallrow { position: absolute; left: 26px; top: 356px; width: 508px; display: flex; gap: 10px; align-items: center; }
+#smallrow .k { height: 44px; font-size: 13px; border-radius: 9px; }
+#smallrow .k.sm { flex: 0 0 104px; color: #b32b33; }
+#smallrow .k.wide { flex: 1 1 auto; background: linear-gradient(180deg, #b9bcb5 0%, #9fa39b 100%); color: #2b2f32; }
+#smallrow .k.wide:active { background: #8d918a; }
+
+/* ENT: big red key */
+#entkey {
+  position: absolute; left: 566px; top: 276px; width: 86px; height: 86px;
+  font-size: 17px; border-radius: 10px;
+  background: linear-gradient(180deg, #d2454b 0%, #ad2932 100%); color: #fff;
+  letter-spacing: .5px;
+}
+#entkey:active { background: #97212a; }
+
+/* D-pad */
+#dpad { position: absolute; left: 668px; top: 268px; width: 140px; height: 140px; }
+#dpad .k { position: absolute; width: 46px; height: 46px; font-size: 15px; color: #2b2f32; }
+#dpad .up { left: 47px; top: 0; }
+#dpad .left { left: 0; top: 47px; }
+#dpad .ctr { left: 47px; top: 47px; background: linear-gradient(180deg, #4a5054 0%, #33383b 100%); color: #9aa3a8; }
+#dpad .right { left: 94px; top: 47px; }
+#dpad .down { left: 47px; top: 94px; }
+
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="panel">
+    <span class="screw a"></span><span class="screw b"></span>
+    <span class="screw c"></span><span class="screw d"></span>
+
+    <div id="lcd">
+      <canvas id="view" width="496" height="48"></canvas>
+      <div id="lcdhead"><span id="lcdtitle">SOKKIA</span><span id="lcdstat"></span></div>
+      <div id="lcdbody"></div>
+      <div id="softrow">
+        <span id="s1">&nbsp;</span><span id="s2">&nbsp;</span>
+        <span id="s3">&nbsp;</span><span id="s4">&nbsp;</span>
+      </div>
+    </div>
+
+    <div id="pad">
+      <div class="krow">
+        <button class="k top" data-k="0-SET" data-en="0-SET" data-ru="0-УСТ">0-SET</button>
+        <button class="k top" data-k="S-O" data-en="S-O" data-ru="СЪЁМ">S-O</button>
+        <button class="k top pwr" data-k="PWR" data-en="&#9211;" data-ru="&#9211;">&#9211;</button>
+      </div>
+      <div class="krow">
+        <button class="k num" data-k="7">7</button>
+        <button class="k num" data-k="8">8</button>
+        <button class="k num" data-k="9">9</button>
+      </div>
+      <div class="krow">
+        <button class="k num" data-k="4">4</button>
+        <button class="k num" data-k="5">5</button>
+        <button class="k num" data-k="6">6</button>
+      </div>
+      <div class="krow">
+        <button class="k num" data-k="1">1</button>
+        <button class="k num" data-k="2">2</button>
+        <button class="k num" data-k="3">3</button>
+      </div>
+      <div class="krow">
+        <button class="k num" data-k="0">0</button>
+        <button class="k num" data-k=".">.</button>
+        <button class="k num" data-k="+/-">&plusmn;</button>
+      </div>
+    </div>
+
+    <div id="fnrow">
+      <button class="k fn" data-k="F1" data-lbl="F1">F1</button>
+      <button class="k fn" data-k="F2" data-lbl="F2">F2</button>
+      <button class="k fn" data-k="F3" data-lbl="F3">F3</button>
+      <button class="k fn" data-k="F4" data-lbl="F4">F4</button>
+    </div>
+
+    <div id="smallrow">
+      <button class="k sm" data-k="ESC" data-en="ESC" data-ru="ОТМ">ESC</button>
+      <button class="k sm" data-k="MODE" data-en="MODE" data-ru="РЕЖ">MODE</button>
+      <button class="k sm wide" data-k="BS" data-en="BS" data-ru="П">BS</button>
+      <button class="k sm" data-k="TAB" data-en="TAB" data-ru="ТАБ">TAB</button>
+    </div>
+
+    <button id="entkey" class="k ent" data-k="ENT" data-en="ENT" data-ru="ВВОД">ENT</button>
+
+    <div id="dpad">
+      <button class="k dir up" data-k="UP">&#9650;</button>
+      <button class="k dir left" data-k="LEFT">&#9664;</button>
+      <button class="k dir ctr" data-k="CENTER">&#183;</button>
+      <button class="k dir right" data-k="RIGHT">&#9654;</button>
+      <button class="k dir down" data-k="DOWN">&#9660;</button>
+    </div>
+  </div>
+</div>
+<script>
+/* lang.js — EN / RU UI language (device labels and screen text) */
+var LANG = 'en';
+
+/* English phrase -> Russian. Longest phrase wins on replace. */
+var RU = {
+  /* ---- menu / titles ---- */
+  'Station setup': 'Установка станции',
+  'Backsight': 'Ориентирование',
+  'Observation': 'Измерения',
+  'Stakeout': 'Съёмка',
+  'Job data': 'Данные задания',
+  'Settings': 'Настройки',
+  'About': 'О программе',
+  'Load demo job': 'Демо-задание',
+  'MENU': 'МЕНЮ',
+  'QUICK GUIDE': 'СПРАВКА',
+  'HELP': 'СПРАВКА',
+  'SELECT DESIGN PT': 'ВЫБОР ТОЧКИ',
+  'STATION SETUP': 'УСТАНОВКА СТАНЦИИ',
+  'BACKSIGHT BY COORD': 'ОРИЕНТ. ПО КООРД.',
+  'BACKSIGHT BY AZIMUTH': 'ОРИЕНТ. ПО АЗИМУТУ',
+  'SET H.ANGLE': 'УСТАНОВКА ГУ',
+  'JOB DATA': 'ДАННЫЕ ЗАДАНИЯ',
+  'SETTINGS': 'НАСТРОЙКИ',
+  'ABOUT': 'О ПРОГРАММЕ',
+  'OBSERVATION': 'ИЗМЕРЕНИЯ',
+  'STAKEOUT': 'СЪЁМКА',
+  'SELECT': 'ВЫБОР',
+  'NEW DESIGN POINT': 'НОВАЯ ТОЧКА',
+  'EDIT': 'ИЗМ',
+  'STATION': 'СТАНЦИЯ',
+  'DESIGN': 'ПРОЕКТ',
+  'INPUT': 'ВВОД',
+  'TOTAL STATION SIMULATOR': 'ТАХЕОМЕТР · ТРЕНАЖЁР',
+
+  /* ---- key labels ---- */
+  'ESC': 'ОТМ', 'MODE': 'РЕЖ', 'BS': 'П', 'TAB': 'ТАБ', 'ENT': 'ВВОД',
+  'MENU': 'МЕНЮ', 'F.TOK': 'F.Ток', 'TMF': 'ТМФ', 'A/H': 'А/Н',
+  'LANG': 'ЯЗЫК', 'ENTER': 'ВВОД',
+
+  /* ---- soft keys ---- */
+  'UP': 'ВВЕРХ', 'DOWN': 'ВНИЗ', 'NEXT PT': 'СЛЕД',
+  'VIEW': 'ПРОСМ', 'DELETE': 'УДАЛ', 'ADD': 'ДОБ', 'BACK': 'НАЗАД',
+  'RESET': 'СБРОС', 'SKIP': 'ПРОП', 'ORIENT': 'ОРИЕНТ',
+  'SET H.ANG': 'УСТ.ГУ', '0-SET': '0-УСТ', 'MEAS': 'ИЗМ',
+  'REC': 'ЗАП', 'JOB': 'ЗАД',
+
+  /* ---- field labels / status ---- */
+  'PRISM': 'ОТРАЖ', 'STN': 'СТ', 'H.ANGLE': 'ГУ', 'BS AZ': 'АЗ.П',
+  'NO STN': 'НЕТ СТ', 'STN OK': 'СТ ГОТОВА', 'COMPLETE': 'ГОТОВО',
+  'RUNNING': 'РАБОТА', 'OK': 'ОК', 'RIGHT': 'ВПРАВО', 'LEFT': 'ВЛЕВО',
+  'GO': 'ВПЕРЁД', 'BACK': 'НАЗАД',
+  'By coordinates (N,E)': 'По координатам (N,E)',
+  'By azimuth angle': 'По азимуту',
+  'Select how the backsight point is given.': 'Выберите способ задания ориентира.',
+  'NO SIGNAL - AIM AT THE PRISM': 'НЕТ СИГНАЛА - НАВЕДИТЕ НА ОТРАЖАТЕЛЬ',
+  'MEASURE FIRST': 'СНАЧАЛА ИЗМЕРЕНИЕ',
+  'SET BACKSIGHT FIRST': 'СНАЧАЛА ОРИЕНТИР',
+  'Aim at the prism with the arrow keys, then F1 MEAS.': 'Наведитесь стрелками на отражатель и нажмите ИЗМ.',
+  'Aim at the prism and press F1 MEAS.': 'Наведитесь на отражатель и нажмите ИЗМ.',
+  'ON BACKSIGHT - PRESS F1 SET H.ANGLE': 'НА ОРИЕНТИРЕ - НАЖМИТЕ УСТ.ГУ',
+  'Turn to the backsight with the arrow keys, then F1.': 'Повернитесь на ориентир стрелками, затем УСТ.ГУ.',
+  'F1 SET H.ANGLE (reading = BS azimuth) · F2 0-SET': 'УСТ.ГУ (отсчёт = азимут ориентира) · 0-УСТ',
+  'F1 EDIT STN · F2 BACKSIGHT · F3 SET H.ANGLE': 'ИЗМ СТАНЦИИ · ОРИЕНТИР · УСТ.ГУ',
+  'F1 EDIT · F2 RESET JOB / LOAD DEMO': 'ИЗМ · СБРОС ЗАДАНИЯ / ДЕМО',
+  'F1 EDIT · F2 LANGUAGE · F3 RESET JOB': 'ИЗМ · ЯЗЫК · СБРОС ЗАДАНИЯ',
+  'UP/DOWN move · ENT view · F2 DELETE · F3 ADD': 'ВВЕРХ/ВНИЗ · ВВОД просмотр · УДАЛ · ДОБ',
+  'UP/DOWN to move · ENT to select': 'ВВЕРХ/ВНИЗ · ВВОД выбор',
+  'HD from last measurement - press F1 MEAS after moving': 'ГП от последнего измерения - после переноса нажмите ИЗМ',
+  'JOB IS EMPTY': 'ЗАДАНИЕ ПУСТОЕ',
+  'NO DESIGN POINTS - ADD IN JOB DATA': 'НЕТ ТОЧЕК - ДОБАВЬТЕ В ДАННЫХ',
+  'STAKE OUT COMPLETE': 'ВЫНОС ВЫПОЛНЕН',
+  'STN POINT CANNOT BE DELETED': 'ТОЧКУ СТАНЦИИ УДАЛИТЬ НЕЛЬЗЯ',
+  'DEMO JOB LOADED': 'ДЕМО-ЗАДАНИЕ ЗАГРУЖЕНО',
+  'STN SAVED': 'СТАНЦИЯ СОХРАНЕНА',
+  'SAVED': 'СОХРАНЕНО',
+  'UPDATED': 'ОБНОВЛЕНО',
+  'DELETED': 'УДАЛЕНО',
+  'POINT ADDED': 'ТОЧКА ДОБАВЛЕНА',
+  '0-SET DONE': '0-УСТ ВЫПОЛНЕНО',
+  'H.ANGLE SET': 'ГУ УСТАНОВЛЕН',
+  'NO SIGNAL': 'НЕТ СИГНАЛА',
+  'TELESCOPE': 'ТРУБА', 'DIAL': 'ЛИМБ',
+  'Arrows: rotate · Digits: enter · MODE: help · ESC: back': 'Стрелки: поворот · Цифры: ввод · РЕЖ: справка · ОТМ: назад',
+
+  /* ---- help screen ---- */
+  'Station setup: enter N, E, Z and HI, then ENT.': '1 Установка станции: введите N, E, Z и HI, затем ВВОД.',
+  'Backsight: by coordinates or by azimuth, then aim at the BS and press F1 SET H.ANGLE.': '2 Ориентирование: по координатам или азимуту, наведитесь и нажмите УСТ.ГУ.',
+  'Observation: aim with the arrow keys, F1 MEAS, F2 REC to store in the job.': '3 Измерения: наведитесь стрелками, ИЗМ, ЗАП - сохранить в задание.',
+  'Stakeout: pick a design point, measure, turn and go until COMPLETE.': '4 Съёмка: выберите точку, измеряйте, поворачивайте и идите до ГОТОВО.',
+  'Job data: view, edit and delete points.': '5 Данные задания: просмотр, правка и удаление точек.',
+  'MODE opens this guide, ESC goes back.': '6 РЕЖ открывает справку, ОТМ - назад.',
+
+  /* ---- settings ---- */
+  'Language': 'Язык',
+  'HR (prism)': 'ВО (отраж.)',
+  'DEC (digits)': 'ЗНАКИ',
+  'TOL (aim)': 'ДОПУСК',
+  'HR  (prism)': 'ВО (отраж.)',
+  'TOL (aim)': 'ДОПУСК',
+
+  /* ---- about note ---- */
+  'CX-102 total station simulator: station setup, backsight, observation, stakeout, job data.':
+    'Тренажёр тахеометра CX-102: установка станции, ориентирование, измерения, съёмка, данные задания.',
+  'BACKSIGHT': 'ОРИЕНТИРОВАНИЕ',
+  'SIMULATOR': 'СИМУЛЯТОР',
+  '+ NEW POINT': '+ НОВАЯ ТОЧКА',
+  'dHA': 'dГУ',
+  'STATION': 'СТАНЦИЯ',
+  'OBSERVATION': 'ИЗМЕРЕНИЯ',
+  'Coordinates from the occupied point with HI and prism height (HR). Fully offline.':
+    'Координаты от точки стояния с учётом HI и высоты отражателя. Полностью офлайн.',
+  'Ver.': 'Вер.', 'Coord': 'Коорд.', 'SET H angle/BS': 'УСТ. ГУ/П',
+  'Point': 'Точка', 'Tilt': 'Наклон', 'S-O dHD': 'dГП выноса',
+  'Press [OBS] to measure': 'Нажмите [ИЗМ] для измерений',
+  'Press [MEAS] to observe': 'Нажмите [ИЗМ]',
+  'HA-R': 'ГУ-П', 'SD': 'НП', 'HD': 'ГП', 'VD': 'ПВ',
+  /* ---- CX-102 menu tree (names from the Russian CX manual) ---- */
+  'Coordinate': 'Координаты', 'Coord.': 'Коорд.', 'Offset': 'Смещение',
+  'Topography': 'Топосъёмка', 'MLM': 'Приёмы', 'Intersect.': 'Пересечения',
+  'Traverse': 'Теод. ход', 'Road': 'Дорога', 'Xsection': 'Поперечники',
+  'REM': 'Повторы', 'Area calc.': 'Площадь', 'S-O Line': 'Вынос линии',
+  'S-O Arc': 'Вынос дуг', 'P-Project': 'Проекция', 'Pt to line': 'Точка-линия',
+  'Occ.Orien.': 'Ст. Ориент.', 'Observation': 'Измерения', 'EDM': 'Дальномер',
+  'Set H angle': 'Уст. ГУ', 'Angle': 'Угол', 'Take BS': 'Наведение на П',
+  'Backsight': 'Ориентир', 'S-O': 'Вынос', 'S-O data': 'Данные выноса',
+  'S-O Coord': 'Коорд. выноса', 'S-O HD': 'ГП выноса', 'TOPO': 'ТОПО',
+  'Dist+Coord': 'Расст+Коорд', 'Note': 'Заметка', 'View': 'Просмотр',
+  'Deletion': 'Удаление', 'Data': 'Данные', 'JOB': 'ЗАДАНИЕ',
+  'Known data': 'Известные данные', 'Code': 'Код', 'Data Mode': 'Режим данных',
+  'Config': 'Конфигурация', 'Key function': 'Функции клавиш',
+  'Change Password': 'Смена пароля', 'Date and time': 'Дата и время',
+  'Obs.condition': 'Условия измерений', 'Instr.config': 'Параметры прибора',
+  'Instr.const': 'Константы прибора', 'Comms setup': 'Параметры связи',
+  'Unit': 'Единицы', 'STATUS': 'СОСТОЯНИЕ', 'OBS': 'ИЗМЕРЕНИЯ',
+  'SHV': 'SHV', 'COORD': 'КООРД', '0SET': '0-УСТ', 'TILT': 'НАКЛ',
+  'H-SET': 'УСТ.ГУ', 'MLM ': 'ПРИЁМЫ', 'OFFSET': 'СМЕЩ', 'DATA': 'ДАННЫЕ',
+  'CNFG': 'КОНФ', 'USB': 'USB', 'REC': 'ЗАП', 'NO': 'НЕТ', 'YES': 'ДА',
+  'LOAD': 'ВЫЗОВ', 'DISP': 'ВИД', 'DIS': 'ВИД', 'FIRST': 'ПЕРВ',
+  'LAST': 'ПОСЛ', 'SRCH': 'ПОИСК', 'NEXT': 'СЛЕД', 'PREV': 'ПРЕД',
+  'DEL': 'УДАЛ', 'OK': 'ОК', 'BS AZ': 'АЗ.П', 'BS NEZ': 'П.ПО КООРД',
+  'RESEC': 'ОБРАТН', 'Reflector': 'Отражатель', 'Prism const.': 'Пост. призмы',
+  'Prism': 'Призма', 'Sheet': 'Плёнка', 'N-prism': 'Без призмы',
+  'LEVEL OK': 'УРОВЕНЬ ОК', 'LEVEL THE INSTRUMENT': 'ВЫСТАВЬТЕ УРОВЕНЬ',
+  'NO SIGNAL - AIM AT THE PRISM': 'НЕТ СИГНАЛА - НАВЕДИТЕ НА ОТРАЖАТЕЛЬ',
+  'SET BACKSIGHT FIRST': 'СНАЧАЛА ОРИЕНТИР',
+  'OCC POINT CANNOT BE DELETED': 'ТОЧКУ СТАНЦИИ УДАЛИТЬ НЕЛЬЗЯ',
+  'MEASURE FIRST': 'СНАЧАЛА ИЗМЕРЕНИЕ',
+  'This program is listed on the CX-102 menu.': 'Эта программа есть в меню CX-102.',
+  'It is not included in the simulator.': 'В тренажёре она не реализована.',
+  'Press [MEAS] to observe': 'Нажмите [ИЗМ]',
+  'UP/DOWN select · ENT change': 'ВВЕРХ/ВНИЗ выбор · ВВОД изменить',
+  'ENT detail': 'ВВОД подробно', 'ENT select JOB': 'ВВОД выбор задания',
+  'Digits · TAB next · ENT save': 'Цифры · ТАБ далее · ВВОД сохранить',
+  'Value for the current sight line': 'Отсчёт для текущего направления',
+  'YES: set the reading to the azimuth': 'ДА: установить отсчёт по азимуту',
+  'Turn to the backsight, then OK': 'Повернитесь на ориентир и нажмите ОК',
+  'ON BACKSIGHT - PRESS OK': 'НА ОРИЕНТИРЕ - НАЖМИТЕ ОК',
+  'NO S-O DATA': 'НЕТ ДАННЫХ ВЫНОСА', 'NO DATA': 'НЕТ ДАННЫХ',
+  'Press MEAS': 'Нажмите ИЗМ',
+  'CX-102 total station simulator: station setup, backsight, observation, S-O, job data.':
+    'Тренажёр тахеометра CX-102: установка станции, ориентирование, измерения, вынос, данные задания.',
+
+};
+
+var RU_KEYS = null;
+function ruKeys() {
+  if (!RU_KEYS) { RU_KEYS = Object.keys(RU).sort(function (a, b) { return b.length - a.length; }); }
+  return RU_KEYS;
+}
+
+/* translate a plain string (exact match, then phrase replace) */
+function tr(s) {
+  if (LANG !== 'ru' || !s) { return s; }
+  if (RU[s]) { return RU[s]; }
+  return s;
+}
+
+/* translate every known phrase inside an HTML fragment, longest first */
+function trHTML(h) {
+  if (LANG !== 'ru' || !h) { return h; }
+  var k = ruKeys();
+  for (var i = 0; i < k.length; i++) {
+    if (h.indexOf(k[i]) < 0) { continue; }
+    if (k[i].length <= 6 && /^[A-Z0-9]+$/.test(k[i])) {
+      /* short token: only whole words, so LANG never hits LANGUAGE */
+      h = h.replace(new RegExp('\\b' + k[i] + '\\b', 'g'), RU[k[i]]);
+    } else {
+      h = h.split(k[i]).join(RU[k[i]]);
+    }
+  }
+  return h;
+}
+
+/* core.js — math, state, scenario, storage */
+var DEG = Math.PI / 180;
+
+function norm360(a) { a = a % 360; if (a < 0) { a += 360; } return a; }
+function pad2(n) { n = String(Math.floor(Math.abs(n))); while (n.length < 2) { n = '0' + n; } return n; }
+function pad3(n) { n = String(Math.floor(Math.abs(n))); while (n.length < 3) { n = '0' + n; } return n; }
+
+function fmt(v, d) {
+  if (v === null || v === undefined || isNaN(v)) { return '—'; }
+  var s = Math.abs(v).toFixed(d);
+  return (v < 0 ? '-' : '') + s;
+}
+function fmtS(v, d) {
+  if (v === null || v === undefined || isNaN(v)) { return '—'; }
+  var s = Math.abs(v).toFixed(d);
+  var neg = (v < 0) && (parseFloat(s) !== 0);
+  return (neg ? '-' : '+') + s;
+}
+function dmsSigned(deg) { return (deg < 0 ? '-' : '+') + dms(Math.abs(deg)); }
+function dms(deg) {
+  var neg = deg < 0; deg = Math.abs(deg);
+  var dd = Math.floor(deg);
+  var mm = Math.floor((deg - dd) * 60);
+  var ss = Math.round(((deg - dd) * 60 - mm) * 60);
+  if (ss === 60) { ss = 0; mm++; }
+  if (mm === 60) { mm = 0; dd++; }
+  return (neg ? '-' : '') + pad3(dd) + '°' + pad2(mm) + "'" + pad2(ss) + '"';
+}
+function dmsShort(deg) {
+  var neg = deg < 0; deg = Math.abs(deg);
+  var dd = Math.floor(deg);
+  var mm = Math.round((deg - dd) * 60);
+  if (mm === 60) { mm = 0; dd++; }
+  return (neg ? '-' : '') + dd + '°' + pad2(mm) + "'";
+}
+function diffAng(a, b) { var d = norm360(a - b); if (d > 180) { d -= 360; } return d; }
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+/* ---------- geometry ---------- */
+function azTo(n0, e0, n1, e1) { return norm360(Math.atan2(e1 - e0, n1 - n0) / DEG); }
+function hdOf(n0, e0, n1, e1) { var dn = n1 - n0, de = e1 - e0; return Math.sqrt(dn * dn + de * de); }
+
+/* slope distance + zenith angle from instrument to a point */
+function sightTo(p) {
+  var dn = p.n - S.st.n, de = p.e - S.st.e;
+  var hd = Math.sqrt(dn * dn + de * de);
+  var dz = (p.z + S.prism) - (S.st.z + S.st.hi);
+  var sd = Math.sqrt(hd * hd + dz * dz);
+  var za = Math.atan2(hd, dz) / DEG;          /* zenith angle: 90 at horizon */
+  return { az: norm360(Math.atan2(de, dn) / DEG), za: za, hd: hd, sd: sd, dz: dz };
+}
+
+/* ---------- state ---------- */
+var S = {
+  scr: 'boot', t0: 0,
+  az: 90, za: 90, orient: 0,
+  st: { name: 'ST1', n: 1000, e: 1000, z: 50, hi: 1.5, ok: false },
+  bs: { name: 'BM1', n: 1000, e: 1087.5, z: 50, az: 90, mode: '', ok: false },
+  prism: 1.5, dec: 3, tol: 0.30,
+  designs: [], meas: [], seq: 1,
+  form: null, last: null, msg: '', warn: '',
+  menuIdx: 0, dataIdx: 0, pickIdx: 0, stakeIdx: 0, stakeLast: null, stakeDone: false,
+  scn: false, pwr: true, lang: 'en',
+  page: 0, sel: 0, listIdx: 0, topoDel: false, coordDisp: false, shv: 0,
+  jobName: 'JOB1', refl: 'Prism', pconst: 0, ppm: 0, tiltX: 0, tiltY: 0,
+  hsetVal: 90, prog: ''
+};
+
+function loadScenario() {
+  S.st = { name: 'ST1', n: 1000.0, e: 1000.0, z: 50.0, hi: 1.5, ok: true };
+  S.bs = { name: 'BM1', n: 1000.0, e: 1087.5, z: 50.0, az: 90, mode: 'coord', ok: true };
+  S.designs = [
+    { name: 'P1', n: 1040.0, e: 1045.0, z: 49.5 },
+    { name: 'P2', n: 980.0, e: 1060.0, z: 50.5 },
+    { name: 'P3', n: 1015.0, e: 1010.0, z: 51.0 }
+  ];
+  S.meas = []; S.seq = 1; S.orient = 0; S.az = 90; S.za = 90;
+  S.last = null; S.stakeLast = null; S.stakeDone = false; S.stakeIdx = 0;
+  S.scn = true;
+}
+
+/* all prisms standing in the field: the backsight plus the design points */
+function targets() {
+  var T = [];
+  if (S.bs.ok) { T.push({ name: S.bs.name, n: S.bs.n, e: S.bs.e, z: S.bs.z }); }
+  for (var i = 0; i < S.designs.length; i++) { T.push(S.designs[i]); }
+  return T;
+}
+
+/* measure: returns null when nothing in the crosshair */
+function takeMeasure() {
+  var best = null, bd = 999;
+  var T = targets();
+  for (var i = 0; i < T.length; i++) {
+    var s = sightTo(T[i]);
+    var daz = Math.abs(diffAng(s.az, S.az));
+    var dza = Math.abs(s.za - S.za);
+    if (daz <= S.tol && dza <= S.tol && daz + dza < bd) { bd = daz + dza; best = { p: T[i], s: s }; }
+  }
+  if (!best) { return null; }
+  var jitter = 0;
+  var sd = best.s.sd + jitter;
+  var hd = sd * Math.sin(S.za * DEG);
+  var vd = sd * Math.cos(S.za * DEG);
+  var azm = norm360(S.az);
+  var n = S.st.n + hd * Math.cos(azm * DEG);
+  var e = S.st.e + hd * Math.sin(azm * DEG);
+  var z = S.st.z + S.st.hi + vd - S.prism;
+  return {
+    tgt: best.p.name, ha: norm360(S.az - S.orient), za: S.za,
+    sd: sd, hd: hd, vd: vd, n: n, e: e, z: z
+  };
+}
+
+function addMeasured(r) {
+  var name = 'M' + S.seq; S.seq++;
+  S.meas.push({
+    id: 'm' + name, name: name, n: r.n, e: r.e, z: r.z,
+    ha: r.ha, za: r.za, sd: r.sd, hd: r.hd, vd: r.vd, hr: S.prism
+  });
+  return name;
+}
+
+/* every point of the job in one list */
+function jobList() {
+  var out = [];
+  if (S.st.ok) { out.push({ id: 'st', name: S.st.name, type: 'station', n: S.st.n, e: S.st.e, z: S.st.z, hi: S.st.hi }); }
+  if (S.bs.ok) { out.push({ id: 'bs', name: S.bs.name, type: 'bs', n: S.bs.n, e: S.bs.e, z: S.bs.z }); }
+  for (var i = 0; i < S.designs.length; i++) {
+    var d = S.designs[i];
+    out.push({ id: 'd' + i, name: d.name, type: 'design', n: d.n, e: d.e, z: d.z });
+  }
+  for (var j = 0; j < S.meas.length; j++) {
+    var m = S.meas[j];
+    out.push({ id: m.id, name: m.name, type: 'meas', n: m.n, e: m.e, z: m.z, ha: m.ha, za: m.za, sd: m.sd });
+  }
+  return out;
+}
+
+function findPoint(id) {
+  var L = jobList();
+  for (var i = 0; i < L.length; i++) { if (L[i].id === id) { return L[i]; } }
+  return null;
+}
+function setPoint(id, n, e, z) {
+  if (id === 'st') { S.st.n = n; S.st.e = e; S.st.z = z; return; }
+  if (id === 'bs') { S.bs.n = n; S.bs.e = e; S.bs.z = z; S.bs.az = azTo(S.st.n, S.st.e, n, e); return; }
+  if (id.charAt(0) === 'd') { var k = parseInt(id.substring(1), 10); S.designs[k].n = n; S.designs[k].e = e; S.designs[k].z = z; return; }
+  for (var i = 0; i < S.meas.length; i++) { if (S.meas[i].id === id) { S.meas[i].n = n; S.meas[i].e = e; S.meas[i].z = z; } }
+}
+function delPoint(id) {
+  if (id === 'bs') { S.bs.ok = false; return; }
+  for (var i = 0; i < S.meas.length; i++) {
+    if (S.meas[i].id === id) { S.meas.splice(i, 1); return; }
+  }
+}
+
+/* ---------- persistence ---------- */
+var KEY = 'sokkia102.job.v1';
+var LKEY = 'sokkia102.lang';
+function saveJob() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({
+      st: S.st, bs: S.bs, designs: S.designs, meas: S.meas, seq: S.seq,
+      prism: S.prism, dec: S.dec, tol: S.tol, orient: S.orient, lang: S.lang,
+      jobName: S.jobName, refl: S.refl, pconst: S.pconst, ppm: S.ppm, coordDisp: S.coordDisp, shv: S.shv
+    }));
+  } catch (e) { }
+}
+function loadJob() {
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (!raw) { return false; }
+    var o = JSON.parse(raw);
+    if (!o || !o.st) { return false; }
+    S.st = o.st; S.bs = o.bs; S.designs = o.designs || []; S.meas = o.meas || [];
+    S.seq = o.seq || 1; S.prism = o.prism || 1.5; S.dec = o.dec || 3;
+    S.tol = o.tol || 0.30; S.orient = o.orient || 0;
+    if (o.lang === 'ru' || o.lang === 'en') { S.lang = o.lang; LANG = o.lang; }
+    if (o.jobName) { S.jobName = o.jobName; }
+    if (o.refl) { S.refl = o.refl; }
+    if (typeof o.pconst === 'number') { S.pconst = o.pconst; }
+    if (typeof o.ppm === 'number') { S.ppm = o.ppm; }
+    if (typeof o.coordDisp === 'boolean') { S.coordDisp = o.coordDisp; }
+    if (typeof o.shv === 'number') { S.shv = o.shv; }
+    return true;
+  } catch (e) { return false; }
+}
+function resetJob() {
+  try { localStorage.removeItem(KEY); } catch (e) { }
+  loadScenario(); saveJob();
+}
+
+/* screens.js — CX-102 device screens (structure taken from the Sokkia CX operator's manual) */
+function row(l, v, c) { return '<div class="lrow ' + (c || '') + '"><span class="lbl">' + l + '</span><span class="val">' + v + '</span></div>'; }
+function sep() { return '<div class="lsep"></div>'; }
+function note(t, c) { return '<div class="' + (c || 'lnote') + '">' + t + '</div>'; }
+function menuList(items, idx) {
+  var h = '<div class="lmenu">';
+  for (var i = 0; i < items.length; i++) {
+    h += '<div class="mi ' + (i === idx ? 'sel' : '') + '"><span class="txt">' + esc(items[i]) + '</span></div>';
+  }
+  return h + '</div>';
+}
+function ha() { return norm360(S.az - S.orient); }
+function hd() { return ha(); }
+
+var SCR = {};
+var P = function (a, b, c, d) {
+  return [{ l: a, a: a }, { l: b, a: b }, { l: c, a: c }, { l: d, a: d }];
+};
+
+/* ---------------- OBS mode: the screen after power on ---------------- */
+SCR.obs = function () {
+  var L = S.last;
+  var h = '';
+  if (S.coordDisp) {
+    if (L) { h += row('N', fmt(L.n, S.dec)) + row('E', fmt(L.e, S.dec)) + row('Z', fmt(L.z, S.dec)); }
+    else { h += note('Press [MEAS] to observe', 'lhelp'); }
+  } else {
+    if (S.shv === 1) { h += row('HD', L ? fmt(L.hd, 3) + 'm' : '*'); }
+    else if (S.shv === 2) { h += row('VD', L ? fmtS(L.vd, 3) + 'm' : '*'); }
+    else { h += row('SD', L ? fmt(L.sd, 3) + 'm' : '*'); }
+    h += row('ZA', dms(S.za));
+    h += row('HA-R', dms(ha()));
+  }
+  h += note('PC 0&nbsp;&nbsp;ppm 0', 'lhelp');
+  if (S.msg) { h += note(esc(S.msg), S.warn ? 'lwarn' : 'lok'); }
+  return {
+    title: 'OBS', stat: S.st.ok ? 'STN ' + S.st.name : 'NO STN', body: h, scene: true,
+    pages: [P('MEAS', 'SHV', '0SET', 'COORD'), P('MENU', 'TILT', 'H-SET', 'EDM'), P('MLM', 'OFFSET', 'TOPO', 'S-O')]
+  };
+};
+
+/* ---------------- status screen ---------------- */
+SCR.status = function () {
+  var h = '<div class="ltitle">CX-102</div>';
+  h += row('S/N', '123456');
+  h += row('Ver.', '2.1');
+  h += row('Job', esc(S.jobName));
+  h += sep() + note('Press [OBS] to measure', 'lhelp');
+  return { title: 'STATUS', stat: '', body: h, scene: false, pages: [P('OBS', 'USB', 'DATA', 'CNFG')] };
+};
+
+/* ---------------- MENU screen ---------------- */
+var MENU_P1 = ['Coordinate', 'Offset', 'Topography', 'MLM'];
+var MENU_P2 = ['Intersect.', 'Traverse', 'Road', 'Xsection', 'REM', 'Area calc.', 'S-O Line', 'S-O Arc', 'P-Project', 'Pt to line'];
+SCR.menu = function () {
+  var items = S.page === 0 ? MENU_P1 : MENU_P2;
+  if (S.sel >= items.length) { S.sel = 0; }
+  var h = '<div class="ltitle">MENU</div>' + menuList(items, S.sel);
+  h += note('P.' + (S.page + 1) + ' of 2', 'lhelp');
+  return { title: 'MENU', stat: 'P.' + (S.page + 1), body: h, scene: false,
+    pages: [P('P.2', 'UP', 'DOWN', 'ESC'), P('P.1', 'UP', 'DOWN', 'ESC')] };
+};
+
+/* ---------------- Coordinate program ---------------- */
+SCR.coordmenu = function () {
+  var items = ['Occ.Orien.', 'Observation', 'EDM'];
+  var h = '<div class="ltitle">Coord.</div>' + menuList(items, S.sel);
+  return { title: 'Coord.', stat: '', body: h, scene: false, pages: [P('', '', '', 'ESC')] };
+};
+
+/* <Coord.> station setup: N0 E0 Z0 PT HI */
+SCR.coord = function () {
+  var h = '<div class="ltitle">Coord.</div>';
+  h += row('N0', fmt(S.st.n, S.dec));
+  h += row('E0', fmt(S.st.e, S.dec));
+  h += row('Z0', fmt(S.st.z, S.dec));
+  h += row('PT', esc(S.st.name));
+  h += row('HI', fmt(S.st.hi, 3) + 'm');
+  if (S.bs.ok) { h += sep() + row('BS', esc(S.bs.name)) + row('BS AZ', dms(S.bs.az)); }
+  if (S.msg) { h += note(esc(S.msg), S.warn ? 'lwarn' : 'lok'); }
+  return { title: 'Coord.', stat: '', body: h, scene: false, pages: [P('LOAD', 'BS AZ', 'BS NEZ', 'RESEC')] };
+};
+
+/* <Backsight>: aim at the backsight point and set the horizontal angle */
+SCR.backsight = function () {
+  var dAz = S.bs.ok ? diffAng(S.bs.az, ha()) : 0;
+  var h = '<div class="ltitle">Backsight</div>';
+  h += note('Take BS', 'lnote');
+  h += row('ZA', dms(S.za));
+  h += row('HA-R', dms(ha()), 'big');
+  h += row('HA-R', S.bs.ok ? dms(S.bs.az) : '---');
+  h += sep();
+  h += note(S.bs.ok ? (Math.abs(dAz) < 0.05 ? 'ON BACKSIGHT - PRESS OK' : 'Turn to the backsight, then OK') : 'SET BACKSIGHT FIRST', Math.abs(dAz) < 0.05 && S.bs.ok ? 'lok' : 'lnote');
+  if (S.msg) { h += note(esc(S.msg), S.warn ? 'lwarn' : 'lok'); }
+  return { title: 'Backsight', stat: S.bs.ok ? 'AZ ' + dmsShort(S.bs.az) : '', body: h, scene: true, pages: [P('REC', 'OK', '', 'ESC')] };
+};
+
+/* ---------------- H-SET ---------------- */
+SCR.hset = function () {
+  var items = ['Angle', 'Coord'];
+  var h = '<div class="ltitle">Set H angle</div>' + menuList(items, S.sel);
+  return { title: 'Set H angle', stat: '', body: h, scene: false, pages: [P('', '', '', 'ESC')] };
+};
+
+/* Set H angle / Angle: type the reading for the current sight line */
+SCR.hsetangle = function () {
+  var h = '<div class="ltitle">Set H angle</div>';
+  h += note('Take BS', 'lnote');
+  h += row('HA-R', dms(ha()), 'big');
+  h += row('HA-R', fmt(S.hsetVal, 4) + '°');
+  if (S.msg) { h += note(esc(S.msg), S.warn ? 'lwarn' : 'lok'); }
+  return { title: 'Set H angle', stat: '', body: h, scene: true, pages: [P('REC', 'OK', '', 'ESC')] };
+};
+
+/* Set H angle / Coord: backsight coordinates */
+SCR.hsetcoord = function () {
+  var h = '<div class="ltitle">SET H angle/BS</div>';
+  h += row('NBS', fmt(S.bs.n, S.dec));
+  h += row('EBS', fmt(S.bs.e, S.dec));
+  h += row('ZBS', fmt(S.bs.z, S.dec));
+  h += note('Point ' + esc(S.bs.name), 'lhelp');
+  return { title: 'SET H angle/BS', stat: '', body: h, scene: false, pages: [P('LOAD', 'OK', '', 'ESC')] };
+};
+
+/* confirmation screen after BS NEZ / Coord */
+SCR.hsetconf = function () {
+  var az = azTo(S.st.n, S.st.e, S.bs.n, S.bs.e);
+  var h = '<div class="ltitle">Set H angle</div>';
+  h += note('Take BS', 'lnote');
+  h += row('ZA', dms(S.za));
+  h += row('HA-R', dms(ha()));
+  h += row('Azmth', dms(az), 'big');
+  h += note('YES: set the reading to the azimuth', 'lhelp');
+  return { title: 'Set H angle', stat: '', body: h, scene: true, pages: [P('REC', 'NO', 'YES', 'ESC')] };
+};
+
+/* ---------------- S-O (setting-out) ---------------- */
+SCR.so = function () {
+  var items = ['Occ.Orien.', 'S-O data', 'Observation', 'EDM'];
+  var h = '<div class="ltitle">S-O</div>' + menuList(items, S.sel);
+  return { title: 'S-O', stat: '', body: h, scene: false, pages: [P('', '', '', 'ESC')] };
+};
+
+SCR.sodata = function () {
+  var d = S.designs[S.stakeIdx] || { name: 'P1', n: S.st.n + 20, e: S.st.e + 20, z: S.st.z };
+  var h = '<div class="ltitle">S-O Coord</div>';
+  h += row('Np', fmt(d.n, S.dec));
+  h += row('Ep', fmt(d.e, S.dec));
+  h += row('Zp', fmt(d.z, S.dec));
+  h += row('HR', fmt(S.prism, 3) + 'm');
+  h += note('PT ' + esc(d.name) + '  (' + (S.stakeIdx + 1) + '/' + Math.max(1, S.designs.length) + ')', 'lhelp');
+  return { title: 'S-O Coord', stat: '', body: h, scene: false, pages: [P('LOAD', 'DISP', 'OK', 'ESC')] };
+};
+
+SCR.sohd = function () {
+  var d = S.designs[S.stakeIdx];
+  var h = '<div class="ltitle">S-O HD</div>';
+  if (!d) { return { title: 'S-O HD', stat: '', body: h + note('NO S-O DATA', 'lwarn'), scene: true, pages: [P('', '', '', 'ESC')] }; }
+  var s = sightTo(d);
+  var dAz = diffAng(s.az, ha() + S.orient);
+  var side = Math.abs(dAz) < 0.05 ? 'OK' : (dAz > 0 ? 'RIGHT' : 'LEFT');
+  h += row('dHA', dmsShort(Math.abs(dAz)) + ' ' + side, 'big');
+  h += row('HD', S.stakeLast ? fmt(S.stakeLast.hd, 3) : '*');
+  h += row('ZA', dms(S.za));
+  h += row('HA-R', dms(ha()));
+  if (S.stakeLast) {
+    var dHD = s.hd - S.stakeLast.hd;
+    var dir = Math.abs(dHD) < 0.02 ? 'OK' : (dHD > 0 ? 'GO' : 'BACK');
+    h += sep() + row('S-O dHD', fmtS(dHD, 3) + ' ' + dir, 'big');
+    h += row('dZ', fmtS(d.z - S.stakeLast.z, 3));
+    if (Math.abs(dAz) <= 0.05 && Math.abs(dHD) <= 0.02) {
+      h += note('S-O COMPLETE ' + esc(d.name), 'lok');
+    }
+  } else {
+    h += note('Press MEAS', 'lhelp');
+  }
+  if (S.msg) { h += note(esc(S.msg), S.warn ? 'lwarn' : 'lok'); }
+  return { title: 'S-O HD', stat: esc(d.name), body: h, scene: true, pages: [P('REC', 'DIS', 'MEAS', 'ESC')] };
+};
+
+/* ---------------- TOPO (recording data) ---------------- */
+SCR.topo = function () {
+  var items = ['Dist+Coord', 'Note', 'View', 'Deletion'];
+  var h = '<div class="ltitle">TOPO</div>' + menuList(items, S.sel);
+  h += note('JOB ' + esc(S.jobName), 'lhelp');
+  return { title: 'TOPO', stat: S.jobName, body: h, scene: false, pages: [P('', '', '', 'ESC')] };
+};
+
+SCR.topolist = function () {
+  var L = jobList();
+  var h = '<div class="ltitle">' + (S.topoDel ? 'Deletion' : 'View') + '</div>';
+  if (!L.length) { return { title: 'TOPO', stat: '0', body: h + note('NO DATA', 'lnote'), scene: false, pages: [P('', '', '', 'ESC')] }; }
+  if (S.listIdx >= L.length) { S.listIdx = 0; }
+  var names = { station: 'Occ', bs: 'BS', design: 'S-O', meas: 'OBS' };
+  h += '<div class="lmenu">';
+  var from = Math.max(0, Math.min(S.listIdx - 3, L.length - 7));
+  for (var i = from; i < Math.min(L.length, from + 7); i++) {
+    h += '<div class="mi ' + (i === S.listIdx ? 'sel' : '') + '"><span class="txt">' + esc(L[i].name) + '  ' + names[L[i].type] + '</span>' +
+      '<span class="val">' + fmt(L[i].n, 1) + ' / ' + fmt(L[i].e, 1) + '</span></div>';
+  }
+  h += '</div>' + note('ENT detail', 'lhelp');
+  return { title: 'TOPO', stat: L.length + ' PT', body: h, scene: false, pages: [P('FIRST', 'LAST', 'SRCH', 'ESC')] };
+};
+
+SCR.topodetail = function () {
+  var L = jobList();
+  var p = L[S.listIdx] || L[0];
+  if (!p) { return SCR.topolist(); }
+  var names = { station: 'Occ', bs: 'BS', design: 'S-O', meas: 'OBS' };
+  var h = '<div class="ltitle">' + esc(p.name) + '  ' + names[p.type] + '</div>';
+  h += row('N', fmt(p.n, S.dec));
+  h += row('E', fmt(p.e, S.dec));
+  h += row('Z', fmt(p.z, S.dec));
+  if (p.type === 'station') { h += row('HI', fmt(p.hi, 3) + 'm'); }
+  if (p.type === 'meas') { h += sep() + row('SD', fmt(p.sd, 3) + 'm') + row('ZA', dms(p.za)) + row('HA-R', dms(p.ha)); }
+  h += sep() + row('Azmth', dms(azTo(S.st.n, S.st.e, p.n, p.e)));
+  h += row('HD', fmt(hdOf(S.st.n, S.st.e, p.n, p.e), 3) + 'm');
+  return { title: 'TOPO', stat: esc(p.name), body: h, scene: false, pages: [P('NEXT', 'PREV', 'EDIT', 'ESC')] };
+};
+
+/* ---------------- Data mode ---------------- */
+SCR.data = function () {
+  var items = ['JOB', 'Known data', 'Code', 'Data Mode'];
+  var h = '<div class="ltitle">Data</div>' + menuList(items, S.sel);
+  return { title: 'Data', stat: S.jobName, body: h, scene: false, pages: [P('', '', '', 'ESC')] };
+};
+
+SCR.job = function () {
+  var items = [S.jobName, 'JOB-DEMO'];
+  var h = '<div class="ltitle">JOB</div>' + menuList(items, S.sel);
+  h += note('ENT select JOB', 'lhelp');
+  return { title: 'JOB', stat: '', body: h, scene: false, pages: [P('', '', '', 'ESC')] };
+};
+
+SCR.known = function () {
+  var L = jobList();
+  var h = '<div class="ltitle">Known data</div>';
+  if (!L.length) { return { title: 'Known data', stat: '0', body: h + note('NO DATA', 'lnote'), scene: false, pages: [P('', '', '', 'ESC')] }; }
+  if (S.listIdx >= L.length) { S.listIdx = 0; }
+  h += '<div class="lmenu">';
+  for (var i = 0; i < Math.min(L.length, 8); i++) {
+    h += '<div class="mi ' + (i === S.listIdx ? 'sel' : '') + '"><span class="txt">' + esc(L[i].name) + '</span>' +
+      '<span class="val">' + fmt(L[i].n, 1) + ' / ' + fmt(L[i].e, 1) + '</span></div>';
+  }
+  h += '</div>';
+  return { title: 'Known data', stat: L.length + ' PT', body: h, scene: false, pages: [P('FIRST', 'LAST', 'SRCH', 'ESC')] };
+};
+
+SCR.code = function () {
+  var items = ['1010', '1020', 'TREE', 'GROUND'];
+  var h = '<div class="ltitle">Code</div>' + menuList(items, S.sel);
+  return { title: 'Code', stat: '', body: h, scene: false, pages: [P('', '', '', 'ESC')] };
+};
+
+/* ---------------- Config mode ---------------- */
+SCR.cnfg = function () {
+  var items = ['Key function', 'Change Password', 'Date and time', 'Config', 'Language', 'About'];
+  var h = '<div class="ltitle">Config</div>' + menuList(items, S.sel);
+  h += note('Language: ' + (LANG === 'ru' ? 'RU' : 'EN'), 'lhelp');
+  return { title: 'Config', stat: '', body: h, scene: false, pages: [P('', '', '', 'ESC')] };
+};
+
+SCR.config = function () {
+  var items = ['Obs.condition', 'Instr.config', 'Instr.const', 'Comms setup', 'Unit'];
+  var h = '<div class="ltitle">Config</div>' + menuList(items, S.sel);
+  return { title: 'Config', stat: '', body: h, scene: false, pages: [P('', '', '', 'ESC')] };
+};
+
+/* ---------------- EDM settings ---------------- */
+SCR.edm = function () {
+  var h = '<div class="ltitle">EDM</div>';
+  var rows = [
+    ['Reflector', S.refl],
+    ['Prism const.', fmt(S.pconst, 1) + 'mm'],
+    ['ppm', fmt(S.ppm, 0)],
+    ['HR', fmt(S.prism, 3) + 'm']
+  ];
+  for (var i = 0; i < rows.length; i++) { h += row(rows[i][0], rows[i][1], i === S.sel ? 'on' : ''); }
+  h += note('UP/DOWN select · ENT change', 'lhelp');
+  return { title: 'EDM', stat: '', body: h, scene: false, pages: [P('', '', '', 'ESC')] };
+};
+
+SCR.tilt = function () {
+  var h = '<div class="ltitle">Tilt</div>';
+  h += row('X', fmtS(S.tiltX, 1) + '"');
+  h += row('Y', fmtS(S.tiltY, 1) + '"');
+  h += row('ZA', dms(S.za));
+  h += note(Math.abs(S.tiltX) < 30 && Math.abs(S.tiltY) < 30 ? 'LEVEL OK' : 'LEVEL THE INSTRUMENT', 'lnote');
+  return { title: 'Tilt', stat: '', body: h, scene: false, pages: [P('', '', '', 'ESC')] };
+};
+
+/* ---------------- program screens not covered by the simulator ---------------- */
+SCR.prog = function () {
+  var h = '<div class="ltitle">' + esc(S.prog) + '</div>';
+  h += note('This program is listed on the CX-102 menu.', 'lnote');
+  h += note('It is not included in the simulator.', 'lwarn');
+  return { title: S.prog, stat: '', body: h, scene: false, pages: [P('', '', '', 'ESC')] };
+};
+
+/* ---------------- about ---------------- */
+SCR.about = function () {
+  var h = '<div class="ltitle">About</div>';
+  h += '<div class="rtlbox" dir="rtl">' +
+    '<div class="abname">م. محمد شمس الدين — مساحة</div>' +
+    '<div class="abphone" dir="ltr">01006258567</div>' +
+    '<div class="abfree">هذا البرنامج خالص لوجه الله تعالى<br>— مجاني لكل من يحتاجه —</div>' +
+    '<div class="abded">إهداء من م. محمد شمس الدين</div>' +
+    '</div>';
+  h += sep();
+  h += '<div class="lhelp">CX-102 total station simulator: station setup, backsight, observation, S-O, job data.</div>';
+  h += '<div class="lhelp" dir="ltr" style="text-align:center;margin:3px 0">HD = SD · sin ZA&nbsp;&nbsp;|&nbsp;&nbsp;VD = SD · cos ZA</div>';
+  h += note('v3.0  ·  Geo. Mohamed Shams', 'lhelp');
+  return { title: 'About', stat: '', body: h, scene: false, pages: [P('', '', '', 'ESC')] };
+};
+
+/* ---------------- input form ---------------- */
+function formBody(f) {
+  var h = '<div class="ltitle">' + esc(f.title) + '</div>';
+  for (var i = 0; i < f.fields.length; i++) {
+    var fl = f.fields[i];
+    var val = fl.val === '' ? '0' : fl.val;
+    h += '<div class="lrow ' + (i === f.idx ? 'on' : '') + '">' +
+      '<span class="lbl">' + esc(fl.lbl) + '</span>' +
+      '<span class="val">' + esc(val) + (i === f.idx ? '_' : '') + '</span></div>';
+  }
+  if (f.hint) { h += note(f.hint, 'lhelp'); }
+  return h;
+}
+
+/* ---------------- render ---------------- */
+function render() {
+  var v;
+  if (S.pwr === false) {
+    v = { title: '', stat: '', body: '', pages: [[]], scene: false };
+  } else if (S.form) {
+    v = { title: S.form.title, stat: 'INPUT', body: formBody(S.form), pages: [P('OK', '', '', 'ESC')], scene: false };
+  } else {
+    var f = SCR[S.scr] || SCR.obs;
+    v = f();
+  }
+  var pages = v.pages || [[]];
+  if (S.page >= pages.length) { S.page = 0; }
+  var pg = pages[S.page] || [];
+  document.getElementById('lcdtitle').textContent = trHTML(v.title);
+  document.getElementById('lcdstat').textContent = trHTML(v.stat || '');
+  document.getElementById('lcdbody').innerHTML = trHTML(v.body);
+  for (var i = 0; i < 4; i++) {
+    var it = pg[i];
+    var lbl = it ? (it.l || '') : '';
+    document.getElementById('s' + (i + 1)).textContent = tr(lbl) || '\u00a0';
+  }
+  var vc = document.getElementById('view');
+  if (v.scene && S.pwr !== false) { vc.className = ''; drawScope(); }
+  else { vc.className = 'hidden'; }
+  document.getElementById('lcd').className = (S.pwr === false) ? 'off' : '';
+}
+
+/* draw.js — telescope view + plan view */
+var scopeCv, planCv;
+
+function cvs(id) { var c = document.getElementById(id); return c ? c.getContext('2d') : null; }
+
+function drawScope() {
+  var g = cvs('view'); if (!g) { return; }
+  var c = g.canvas, w = c.width, h = c.height;
+  var ppdX = w / 26;                      /* +/-13 deg across */
+  var ppdY = h / 14;                      /* +/-7 deg up and down */
+  g.clearRect(0, 0, w, h);
+  var sky = g.createLinearGradient(0, 0, 0, h);
+  sky.addColorStop(0, '#16222c'); sky.addColorStop(0.5, '#0f1a22'); sky.addColorStop(1, '#0a1015');
+  g.fillStyle = sky; g.fillRect(0, 0, w, h);
+
+  /* horizon: ZA = 90 */
+  var hy = h / 2 + (90 - S.za) * ppdY;
+  if (hy > -6 && hy < h + 6) {
+    g.strokeStyle = 'rgba(120,160,175,.35)'; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(0, hy); g.lineTo(w, hy); g.stroke();
+  }
+
+  /* prisms */
+  var T = targets();
+  for (var i = 0; i < T.length; i++) {
+    var s = sightTo(T[i]);
+    var dx = diffAng(s.az, S.az), dy = s.za - S.za;
+    if (Math.abs(dx) > 13 || Math.abs(dy) > 7) { continue; }
+    var x = w / 2 + dx * ppdX, y = h / 2 + dy * ppdY;
+    g.fillStyle = '#e8e2d0'; g.fillRect(x - 5, y - 7, 10, 14);
+    g.fillStyle = '#c0392b';
+    g.fillRect(x - 5, y - 2, 10, 2); g.fillRect(x - 5, y + 3, 10, 2);
+    g.strokeStyle = 'rgba(230,240,245,.85)'; g.lineWidth = 1;
+    g.strokeRect(x - 5, y - 7, 10, 14);
+    g.fillStyle = 'rgba(230,240,245,.8)'; g.font = '7px monospace';
+    g.fillText(T[i].name, x - 3, y + 16);
+  }
+
+  /* crosshair */
+  g.strokeStyle = 'rgba(200,230,240,.9)'; g.lineWidth = 1;
+  g.beginPath();
+  g.moveTo(w / 2 - 18, h / 2); g.lineTo(w / 2 - 5, h / 2);
+  g.moveTo(w / 2 + 5, h / 2); g.lineTo(w / 2 + 18, h / 2);
+  g.moveTo(w / 2, h / 2 - 14); g.lineTo(w / 2, h / 2 - 4);
+  g.moveTo(w / 2, h / 2 + 4); g.lineTo(w / 2, h / 2 + 14);
+  g.stroke();
+
+  g.fillStyle = 'rgba(190,225,235,.45)'; g.font = '7px monospace';
+  g.fillText('+/-13', w - 28, h - 4);
+}
+
+function drawPlan() {
+  /* bearing dial */
+  var g = cvs('plan'); if (!g) { return; }
+  var c = g.canvas, w = c.width, h = c.height;
+  g.clearRect(0, 0, w, h);
+  g.fillStyle = '#0b1013'; g.fillRect(0, 0, w, h);
+  var cx = w / 2, cy = h / 2 + 2, R = Math.min(w, h) / 2 - 15;
+
+  g.strokeStyle = 'rgba(110,150,165,.55)'; g.lineWidth = 1;
+  g.beginPath(); g.arc(cx, cy, R, 0, 6.284); g.stroke();
+
+  var i, a, x1, y1, x2, y2;
+  for (i = 0; i < 24; i++) {
+    a = i * 15 * DEG;
+    var r1 = (i % 6 === 0) ? R - 9 : R - 5;
+    x1 = cx + r1 * Math.sin(a); y1 = cy - r1 * Math.cos(a);
+    x2 = cx + R * Math.sin(a); y2 = cy - R * Math.cos(a);
+    g.strokeStyle = (i % 6 === 0) ? 'rgba(150,190,205,.8)' : 'rgba(110,150,165,.35)';
+    g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+  }
+  g.fillStyle = 'rgba(170,205,220,.85)'; g.font = 'bold 9px monospace';
+  g.fillText('N', cx - 3, cy - R - 3);
+  g.fillText('E', cx + R + 4, cy + 3);
+  g.fillText('S', cx - 3, cy + R + 11);
+  g.fillText('W', cx - R - 10, cy + 3);
+
+  /* target bearing (stakeout) */
+  if (S.scr === 'stake' && S.designs[S.stakeIdx]) {
+    var d = S.designs[S.stakeIdx];
+    var ta = azTo(S.st.n, S.st.e, d.n, d.e) * DEG;
+    g.fillStyle = '#e0b341';
+    var tx = cx + (R - 4) * Math.sin(ta), ty = cy - (R - 4) * Math.cos(ta);
+    g.beginPath(); g.arc(tx, ty, 4, 0, 6.284); g.fill();
+  }
+
+  /* current sight */
+  var sa = S.az * DEG;
+  g.strokeStyle = '#5ac8e6'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + R * Math.sin(sa), cy - R * Math.cos(sa)); g.stroke();
+  g.fillStyle = '#ff6b5b';
+  g.beginPath(); g.arc(cx, cy, 3.5, 0, 6.284); g.fill();
+
+  g.fillStyle = 'rgba(190,225,235,.95)'; g.font = 'bold 10px monospace';
+  var t = dmsShort(norm360(S.az - S.orient));
+  g.fillText(t, cx - 22, cy + R + 22);
+}
+
+/* app.js — navigation, keys, actions for the CX-102 simulator */
+function go(scr) { S.scr = scr; S.form = null; S.msg = ''; S.warn = false; S.sel = 0; S.page = 0; render(); }
+function goKeep(scr) { S.scr = scr; S.form = null; render(); }
+
+var PARENT = {
+  status: 'obs', menu: 'obs', coordmenu: 'menu', coord: 'coordmenu', backsight: 'coord',
+  hset: 'obs', hsetangle: 'hset', hsetcoord: 'hset', hsetconf: 'hsetcoord',
+  so: 'obs', sodata: 'so', sohd: 'sodata', topo: 'obs', topolist: 'topo', topodetail: 'topolist',
+  data: 'status', job: 'data', known: 'data', code: 'data',
+  cnfg: 'status', config: 'cnfg', edm: 'obs', tilt: 'obs', about: 'cnfg', prog: 'menu'
+};
+
+/* ---------------- input forms ---------------- */
+function openForm(title, fields, onOk, hint) {
+  for (var i = 0; i < fields.length; i++) { fields[i].fresh = true; }
+  S.form = { title: title, fields: fields, idx: 0, onOk: onOk, hint: hint || '' };
+  render();
+}
+
+function formKey(k) {
+  var f = S.form, fl = f.fields[f.idx];
+  if (k === 'ESC') { S.form = null; render(); return; }
+  if (k === 'TAB' || k === 'DOWN' || k === 'UP') {
+    f.idx = (f.idx + (k === 'UP' ? -1 : 1) + f.fields.length) % f.fields.length;
+    f.fields[f.idx].fresh = true;
+    render(); return;
+  }
+  if (k === 'ENT' || k === 'F1') {
+    var vals = [];
+    for (var i = 0; i < f.fields.length; i++) {
+      var v = parseFloat(f.fields[i].val);
+      if (isNaN(v)) { S.form = null; S.msg = 'INVALID NUMBER'; S.warn = true; render(); return; }
+      vals.push(v);
+    }
+    var cb = f.onOk; S.form = null; S.msg = ''; S.warn = false; cb(vals); return;
+  }
+  if (k === '+/-') {
+    fl.val = (fl.val.charAt(0) === '-') ? fl.val.substring(1) : '-' + fl.val;
+    render(); return;
+  }
+  if (k === '.') {
+    if (fl.fresh) { fl.val = '0.'; fl.fresh = false; }
+    else if (fl.val.indexOf('.') < 0) { fl.val += '.'; }
+    render(); return;
+  }
+  if (k.length === 1 && k >= '0' && k <= '9') {
+    if (fl.fresh) { fl.val = k; fl.fresh = false; }
+    else if (fl.val === '0') { fl.val = k; }
+    else { fl.val += k; }
+    render(); return;
+  }
+}
+
+/* ---------------- actions ---------------- */
+function doMeasure() {
+  var r = takeMeasure();
+  if (!r) { S.last = null; S.msg = 'NO SIGNAL - AIM AT THE PRISM'; S.warn = true; }
+  else { S.last = r; S.stakeLast = (S.scr === 'sohd') ? r : S.stakeLast; S.msg = 'MEAS OK ' + (r.tgt || ''); S.warn = false; }
+  render();
+}
+
+function recordPoint() {
+  if (!S.last) { S.msg = 'MEASURE FIRST'; S.warn = true; render(); return; }
+  var nm = addMeasured(S.last); saveJob();
+  S.msg = 'REC ' + nm + ' OK'; S.warn = false; render();
+}
+
+function stationForm() {
+  openForm('Coord.', [
+    { lbl: 'N0', val: fmt(S.st.n, 3) },
+    { lbl: 'E0', val: fmt(S.st.e, 3) },
+    { lbl: 'Z0', val: fmt(S.st.z, 3) },
+    { lbl: 'HI', val: fmt(S.st.hi, 3) }
+  ], function (v) {
+    S.st.n = v[0]; S.st.e = v[1]; S.st.z = v[2]; S.st.hi = v[3]; S.st.ok = true;
+    if (S.bs.ok) { S.bs.az = azTo(S.st.n, S.st.e, S.bs.n, S.bs.e); }
+    saveJob(); go('coord'); S.msg = 'STN SAVED';
+  }, 'Digits · TAB next · ENT save');
+}
+
+function bsAzForm() {
+  openForm('Backsight', [
+    { lbl: 'BS AZ(°)', val: S.bs.ok ? fmt(S.bs.az, 4) : '90.0000' }
+  ], function (v) {
+    var a = norm360(v[0]);
+    S.bs = { name: 'BS', n: S.st.n + 100 * Math.cos(a * DEG), e: S.st.e + 100 * Math.sin(a * DEG), z: S.st.z, az: a, mode: 'az', ok: true };
+    saveJob(); go('backsight'); S.msg = 'AIM AT BS ' + dms(a);
+  }, 'Decimal degrees: 90.5 = 90°30\'');
+}
+
+function hsetForm() {
+  openForm('Set H angle', [
+    { lbl: 'HA-R', val: fmt(S.hsetVal, 4) }
+  ], function (v) {
+    S.hsetVal = norm360(v[0]);
+    S.orient = norm360(S.az - S.hsetVal);
+    saveJob(); go('obs'); S.msg = 'H.ANGLE SET ' + dms(S.hsetVal);
+  }, 'Value for the current sight line');
+}
+
+function edmForm(idx) {
+  if (idx === 3) {
+    openForm('EDM', [{ lbl: 'HR', val: fmt(S.prism, 3) }], function (v) {
+      S.prism = v[0]; saveJob(); go('edm'); S.msg = 'SAVED';
+    }, '');
+  } else if (idx === 1) {
+    openForm('EDM', [{ lbl: 'Prism const.(mm)', val: fmt(S.pconst, 1) }], function (v) {
+      S.pconst = v[0]; saveJob(); go('edm');
+    }, '');
+  } else if (idx === 2) {
+    openForm('EDM', [{ lbl: 'ppm', val: fmt(S.ppm, 0) }], function (v) {
+      S.ppm = v[0]; saveJob(); go('edm');
+    }, '');
+  } else {
+    var t = ['Prism', 'Sheet', 'N-prism'];
+    S.refl = t[(t.indexOf(S.refl) + 1) % t.length];
+    saveJob(); render();
+  }
+}
+
+/* ---------------- softkey dispatch ---------------- */
+function act(a) {
+  switch (a) {
+    case 'ESC': escKey(); return;
+    case 'MEAS': doMeasure(); return;
+    case 'REC': recordPoint(); return;
+    case 'SHV':
+      S.shv = (S.shv + 1) % 3; render(); return;
+    case '0SET':
+      S.orient = norm360(S.az); S.msg = '0-SET DONE'; S.warn = false; saveJob(); render(); return;
+    case 'COORD': S.coordDisp = !S.coordDisp; render(); return;
+    case 'MENU': go('menu'); return;
+    case 'TILT': go('tilt'); return;
+    case 'H-SET': go('hset'); return;
+    case 'EDM': go('edm'); return;
+    case 'MLM': S.prog = 'MLM'; go('prog'); return;
+    case 'OFFSET': S.prog = 'Offset'; go('prog'); return;
+    case 'TOPO': go('topo'); return;
+    case 'S-O': go('so'); return;
+    case 'OBS': go('obs'); return;
+    case 'USB': S.prog = 'USB Mode'; go('prog'); return;
+    case 'DATA': go('data'); return;
+    case 'CNFG': go('cnfg'); return;
+    case 'OK':
+      if (S.scr === 'backsight') {
+        if (!S.bs.ok) { S.msg = 'SET BACKSIGHT FIRST'; S.warn = true; render(); return; }
+        S.orient = norm360(S.az - S.bs.az); S.msg = 'H.ANGLE SET ' + dms(S.bs.az); S.warn = false; saveJob(); render(); return;
+      }
+      if (S.scr === 'hsetangle') { hsetForm(); return; }
+      if (S.scr === 'hsetcoord') { go('hsetconf'); return; }
+      if (S.scr === 'sodata') { go('sohd'); return; }
+      go('obs'); return;
+    case 'BS AZ': bsAzForm(); return;
+    case 'BS NEZ': go('hsetcoord'); return;
+    case 'LOAD':
+      S.listIdx = 0;
+      if (S.scr === 'coord') { go('known'); return; }
+      if (S.scr === 'sodata') { go('known'); return; }
+      go('known'); return;
+    case 'RESEC': S.prog = 'Resection'; go('prog'); return;
+    case 'DISP': go('sodata'); return;
+    case 'NO': go('hsetcoord'); return;
+    case 'YES':
+      S.orient = norm360(S.az - azTo(S.st.n, S.st.e, S.bs.n, S.bs.e));
+      S.msg = 'H.ANGLE SET ' + dms(S.bs.az); S.warn = false; saveJob(); go('obs'); return;
+    case 'FIRST': S.listIdx = 0; render(); return;
+    case 'LAST': S.listIdx = Math.max(0, jobList().length - 1); render(); return;
+    case 'SRCH': S.msg = 'SEARCH: TYPE A POINT NAME'; S.warn = false; render(); return;
+    case 'NEXT': S.listIdx = Math.min(jobList().length - 1, S.listIdx + 1); render(); return;
+    case 'PREV': S.listIdx = Math.max(0, S.listIdx - 1); render(); return;
+    case 'EDIT':
+      var p = jobList()[S.listIdx];
+      if (p) {
+        openForm(p.name, [
+          { lbl: 'N', val: fmt(p.n, 3) }, { lbl: 'E', val: fmt(p.e, 3) }, { lbl: 'Z', val: fmt(p.z, 3) }
+        ], function (v) { setPoint(p.id, v[0], v[1], v[2]); saveJob(); go('topodetail'); S.msg = 'UPDATED'; }, '');
+      }
+      return;
+    case 'DEL':
+      var q = jobList()[S.listIdx];
+      if (q && q.id !== 'st') { delPoint(q.id); saveJob(); S.msg = 'DELETED'; go('topolist'); }
+      else { S.msg = 'OCC POINT CANNOT BE DELETED'; S.warn = true; render(); }
+      return;
+    case 'P.2': S.page = 1; S.sel = 0; render(); return;
+    case 'P.1': S.page = 0; S.sel = 0; render(); return;
+    case 'UP': S.sel = (S.sel - 1 + Math.max(1, listLen())) % Math.max(1, listLen()); render(); return;
+    case 'DOWN': S.sel = (S.sel + 1) % Math.max(1, listLen()); render(); return;
+    case 'ENT': entKey(); return;
+  }
+}
+
+function escKey() {
+  if (S.form) { S.form = null; render(); return; }
+  if (S.scr === 'obs') { go('status'); return; }
+  if (S.scr === 'status') { go('obs'); return; }
+  var p = PARENT[S.scr] || 'obs';
+  go(p);
+}
+
+function entKey() {
+  switch (S.scr) {
+    case 'obs': doMeasure(); return;
+    case 'menu': pickMenu(); return;
+    case 'coordmenu': pickCoordMenu(); return;
+    case 'coord': stationForm(); return;
+    case 'backsight': act('OK'); return;
+    case 'hset': go(S.sel === 0 ? 'hsetangle' : 'hsetcoord'); return;
+    case 'hsetcoord': go('hsetconf'); return;
+    case 'so': pickSoMenu(); return;
+    case 'sodata': go('sohd'); return;
+    case 'topo': pickTopo(); return;
+    case 'topolist': go('topodetail'); return;
+    case 'topodetail': return;
+    case 'data': pickData(); return;
+    case 'job': S.jobName = S.sel === 0 ? 'JOB1' : 'JOB-DEMO'; saveJob(); go('data'); return;
+    case 'known': S.listIdx = S.sel; go('topodetail'); return;
+    case 'code': return;
+    case 'cnfg': pickCnfg(); return;
+    case 'config': S.prog = ['Obs.condition', 'Instr.config', 'Instr.const', 'Comms setup', 'Unit'][S.sel] || ''; go('prog'); return;
+    case 'edm': edmForm(S.sel); return;
+    case 'sohd': doMeasure(); return;
+    case 'status': go('obs'); return;
+  }
+}
+
+function pickMenu() {
+  if (S.page === 0) {
+    if (S.sel === 0) { go('coordmenu'); return; }
+    if (S.sel === 1) { S.prog = 'Offset'; go('prog'); return; }
+    if (S.sel === 2) { S.prog = 'Topography'; go('prog'); return; }
+    S.prog = 'MLM'; go('prog'); return;
+  }
+  S.prog = MENU_P2[S.sel] || 'Program'; go('prog');
+}
+function pickCoordMenu() {
+  if (S.sel === 0) { go('coord'); return; }
+  if (S.sel === 1) { go('obs'); return; }
+  go('edm');
+}
+function pickSoMenu() {
+  if (S.sel === 0) { go('coord'); return; }
+  if (S.sel === 1) { go('sodata'); return; }
+  if (S.sel === 2) { go('obs'); return; }
+  go('edm');
+}
+function pickTopo() {
+  if (S.sel === 0) { S.prog = 'Dist+Coord'; go('prog'); return; }
+  if (S.sel === 1) { S.prog = 'Note'; go('prog'); return; }
+  S.topoDel = (S.sel === 3);
+  go('topolist');
+}
+function pickData() {
+  if (S.sel === 0) { go('job'); return; }
+  if (S.sel === 1) { go('known'); return; }
+  if (S.sel === 2) { go('code'); return; }
+  go('obs');
+}
+function pickCnfg() {
+  if (S.sel === 0) { S.prog = 'Key function'; go('prog'); return; }
+  if (S.sel === 1) { S.prog = 'Change Password'; go('prog'); return; }
+  if (S.sel === 2) { S.prog = 'Date and time'; go('prog'); return; }
+  if (S.sel === 3) { go('config'); return; }
+  if (S.sel === 4) { setLang(LANG === 'ru' ? 'en' : 'ru'); return; }
+  go('about');
+}
+
+/* ---------------- list movement ---------------- */
+function listLen() {
+  if (S.scr === 'menu') { return (S.page === 0 ? MENU_P1 : MENU_P2).length; }
+  if (S.scr === 'coordmenu' || S.scr === 'hset') { return 2; }
+  if (S.scr === 'so') { return 4; }
+  if (S.scr === 'topo') { return 4; }
+  if (S.scr === 'data') { return 4; }
+  if (S.scr === 'job') { return 2; }
+  if (S.scr === 'code') { return 4; }
+  if (S.scr === 'cnfg') { return 6; }
+  if (S.scr === 'config') { return 5; }
+  if (S.scr === 'edm') { return 4; }
+  if (S.scr === 'topolist' || S.scr === 'known') { return jobList().length; }
+  return 0;
+}
+
+/* ---------------- key entry ---------------- */
+function isAim() { return S.scr === 'obs' || S.scr === 'backsight' || S.scr === 'sohd' || S.scr === 'hsetangle' || S.scr === 'hsetconf'; }
+
+function key(k) {
+  if (k === 'PWR') { S.pwr = !S.pwr; render(); return; }
+  if (S.pwr === false) { S.pwr = true; render(); return; }
+  if (k === 'CENTER') { k = 'ENT'; }
+  if (S.form) { formKey(k); return; }
+
+  if (k === 'TAB') {
+    var f = SCR[S.scr] || SCR.obs;
+    var v = f(); var n = (v.pages || [[]]).length;
+    S.page = (S.page + 1) % n; S.sel = 0; render(); return;
+  }
+  if (k === 'F1' || k === 'F2' || k === 'F3' || k === 'F4') {
+    var fv = (SCR[S.scr] || SCR.obs)();
+    var pages = fv.pages || [[]];
+    var pg = pages[S.page] || [];
+    var it = pg[parseInt(k.charAt(1), 10) - 1];
+    if (it && it.a) { act(it.a); }
+    return;
+  }
+  if (k === 'ENT') { entKey(); return; }
+  if (k === 'ESC') { escKey(); return; }
+
+  var len = listLen();
+  if (k === 'UP' || k === 'DOWN' || k === 'LEFT' || k === 'RIGHT') {
+    if (isAim() && (k === 'LEFT' || k === 'RIGHT' || k === 'UP' || k === 'DOWN') && S.scr !== 'topolist') {
+      if (k === 'LEFT' || k === 'RIGHT') { nudge(k); return; }
+      if (k === 'UP' || k === 'DOWN') { nudge(k); return; }
+    }
+    if (len) {
+      var d = (k === 'UP' || k === 'LEFT') ? -1 : 1;
+      if (S.scr === 'topolist' || S.scr === 'known') { S.listIdx = (S.listIdx + d + len) % len; }
+      else { S.sel = (S.sel + d + len) % len; }
+      render(); return;
+    }
+    return;
+  }
+  if (k.length === 1 && k >= '0' && k <= '9' && len) {
+    var n2 = parseInt(k, 10) - 1;
+    if (n2 >= 0 && n2 < len) {
+      if (S.scr === 'topolist' || S.scr === 'known') { S.listIdx = n2; } else { S.sel = n2; }
+      render();
+    }
+    return;
+  }
+}
+
+function nudge(k) {
+  if (k === 'RIGHT') { S.az = norm360(S.az + 0.10); }
+  if (k === 'LEFT') { S.az = norm360(S.az - 0.10); }
+  if (k === 'UP') { S.za = Math.max(0, S.za - 0.05); }
+  if (k === 'DOWN') { S.za = Math.min(180, S.za + 0.05); }
+  render();
+}
+
+/* ---------------- rotation ---------------- */
+var held = { LEFT: 0, RIGHT: 0, UP: 0, DOWN: 0 };
+var lastT = 0, lastRender = 0;
+
+function loop(ts) {
+  var dt = lastT ? Math.min(0.1, (ts - lastT) / 1000) : 0; lastT = ts;
+  var moved = false;
+  if (held.RIGHT) { S.az = norm360(S.az + 9 * dt); moved = true; }
+  if (held.LEFT) { S.az = norm360(S.az - 9 * dt); moved = true; }
+  if (held.UP) { S.za = Math.max(0, S.za - 5 * dt); moved = true; }
+  if (held.DOWN) { S.za = Math.min(180, S.za + 5 * dt); moved = true; }
+  if (moved && ts - lastRender > 70) { render(); lastRender = ts; }
+  requestAnimationFrame(loop);
+}
+
+/* ---------------- language + fit ---------------- */
+function setLang(l) {
+  LANG = (l === 'ru') ? 'ru' : 'en';
+  S.lang = LANG;
+  try { localStorage.setItem(LKEY, LANG); } catch (e) { }
+  applyLabels();
+  render();
+}
+function applyLabels() {
+  var b = document.querySelectorAll('[data-en]');
+  for (var i = 0; i < b.length; i++) {
+    var en = b[i].getAttribute('data-en');
+    var ru = b[i].getAttribute('data-ru');
+    b[i].textContent = (LANG === 'ru' && ru) ? ru : en;
+  }
+}
+
+function fit() {
+  var st = document.getElementById('stage');
+  if (!st) { return; }
+  var vw = window.innerWidth, vh = window.innerHeight;
+  var PW = 820, PH = 440;
+  var rot = (vh > vw * 1.05) ? 90 : 0;
+  var availW = rot ? vh : vw, availH = rot ? vw : vh;
+  var k = Math.min(availW / PW, availH / PH) * 0.995;
+  st.style.transform = 'translate(-50%, -50%) rotate(' + rot + 'deg) scale(' + k + ')';
+}
+
+/* ---------------- input binding ---------------- */
+function bindKeys() {
+  var hasPointer = !!window.PointerEvent;
+  var hasTouch = ('ontouchstart' in window);
+  var startEvt = hasPointer ? 'pointerdown' : (hasTouch ? 'touchstart' : 'mousedown');
+  var endEvts = hasPointer ? ['pointerup', 'pointercancel', 'pointerleave']
+    : (hasTouch ? ['touchend', 'touchcancel'] : ['mouseup', 'mouseleave']);
+  var btns = document.querySelectorAll('.k');
+  for (var i = 0; i < btns.length; i++) {
+    (function (b) {
+      var k = b.getAttribute('data-k');
+      var timer = null, running = false;
+      var arrow = (k === 'LEFT' || k === 'RIGHT' || k === 'UP' || k === 'DOWN');
+      b.addEventListener(startEvt, function (ev) {
+        if (ev.cancelable) { ev.preventDefault(); }
+        b.className += ' press';
+        if (arrow && isAim()) {
+          running = false;
+          timer = setTimeout(function () { running = true; held[k] = 1; }, 200);
+        } else { key(k); }
+      }, false);
+      function up() {
+        b.className = b.className.replace(' press', '');
+        if (timer) { clearTimeout(timer); timer = null; }
+        if (arrow && isAim()) {
+          if (running) { held[k] = 0; running = false; }
+          else { nudge(k); }
+        }
+      }
+      for (var e = 0; e < endEvts.length; e++) { b.addEventListener(endEvts[e], up, false); }
+      b.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
+    })(btns[i]);
+  }
+
+  document.addEventListener('keyup', function (e) {
+    var m = { 'ArrowLeft': 'LEFT', 'ArrowRight': 'RIGHT', 'ArrowUp': 'UP', 'ArrowDown': 'DOWN' };
+    if (m[e.key]) { held[m[e.key]] = 0; }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var m = {
+      'ArrowLeft': 'LEFT', 'ArrowRight': 'RIGHT', 'ArrowUp': 'UP', 'ArrowDown': 'DOWN',
+      'Enter': 'ENT', 'Escape': 'ESC', 'Tab': 'TAB', 'Backspace': 'ESC', 'F1': 'F1', 'F2': 'F2', 'F3': 'F3', 'F4': 'F4'
+    };
+    if (m[e.key]) {
+      e.preventDefault();
+      var kk = m[e.key];
+      if (isAim() && (kk === 'LEFT' || kk === 'RIGHT' || kk === 'UP' || kk === 'DOWN')) {
+        if (!held[kk]) { held[kk] = 1; nudge(kk); }
+      } else { key(kk); }
+      return;
+    }
+    if (e.key === '.') { e.preventDefault(); key('.'); return; }
+    if (/^[0-9]$/.test(e.key)) { e.preventDefault(); key(e.key); return; }
+  });
+}
+
+function init() {
+  try { var lv = localStorage.getItem(LKEY); if (lv === 'ru' || lv === 'en') { LANG = lv; } } catch (e) { }
+  S.lang = LANG;
+  if (!loadJob()) { loadScenario(); saveJob(); }
+  if (!S.designs.length) { loadScenario(); }
+  S.scr = 'obs'; render();
+  applyLabels();
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function () { setTimeout(fit, 120); });
+  bindKeys();
+  requestAnimationFrame(loop);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else { init(); }
+
+/* hardware back button */
+window.__back = function () {
+  if (S.form) { S.form = null; render(); return 'ok'; }
+  if (S.scr === 'obs') { return 'exit'; }
+  escKey(); return 'ok';
+};
+
+</script>
+</body>
+</html>

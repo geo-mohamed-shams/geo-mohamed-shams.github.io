@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1A28">
+<title>كويز مساحة</title>
+<style>
+:root{
+  --bg:#0B1A28; --bg2:#0F2233; --card:#132A3D; --card2:#17324a;
+  --line:rgba(201,178,124,.16); --line2:rgba(201,178,124,.30);
+  --gold:#C9B27C; --gold-dim:#9C8A5E; --olive:#7C8C55; --olive-dk:#5D6B3F;
+  --text:#EAF0F6; --muted:#9DAFBF;
+  --ok:#5E8C61; --ok-bg:rgba(94,140,97,.16); --bad:#A9544A; --bad-bg:rgba(169,84,74,.16);
+  --r:18px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1200px 500px at 50% -180px, #16324a 0%, rgba(11,26,40,0) 70%),
+    var(--bg);
+  color:var(--text);
+  font-family:"Noto Kufi Arabic","Noto Naskh Arabic","Droid Arabic Kufi","Segoe UI",Tahoma,Arial,sans-serif;
+  min-height:100vh; line-height:1.7;
+  -webkit-text-size-adjust:100%;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.app{max-width:520px;margin:0 auto;padding:22px 18px 34px}
+.screen{display:none;animation:fade .28s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- home ---------- */
+.hero{text-align:center;padding:18px 0 22px}
+.logo{width:76px;height:76px;margin:0 auto 14px;border-radius:22px;
+  background:linear-gradient(160deg,#1b3a52,#0f2233);
+  border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.35)}
+h1{font-size:30px;margin:0 0 6px;letter-spacing:.2px;font-weight:700}
+.tagline{margin:0;color:var(--muted);font-size:15px}
+.levels{display:flex;flex-direction:column;gap:14px;margin-top:26px}
+.level-card{
+  display:block;width:100%;text-align:right;cursor:pointer;
+  background:linear-gradient(160deg,var(--card2),var(--card));
+  border:1px solid var(--line);border-radius:var(--r);
+  padding:18px 18px 16px;color:var(--text);font-family:inherit;
+  transition:transform .15s ease,border-color .2s ease;
+  box-shadow:0 8px 24px rgba(0,0,0,.22)
+}
+.level-card:active{transform:scale(.985)}
+.lc-top{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.lc-dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.lc-title{font-size:19px;font-weight:700;flex:1}
+.lc-count{font-size:13px;color:var(--gold);background:rgba(201,178,124,.1);
+  border:1px solid var(--line2);padding:2px 10px;border-radius:999px}
+.lc-desc{margin:0;color:var(--muted);font-size:14px}
+.lc-best{margin-top:8px;font-size:13px;color:var(--olive);display:none}
+.home-foot{text-align:center;margin-top:30px}
+.link-btn{background:none;border:none;color:var(--gold-dim);font-family:inherit;font-size:15px;
+  padding:10px 14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- quiz ---------- */
+.quiz-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.icon-btn{width:42px;height:42px;border-radius:12px;background:var(--card);
+  border:1px solid var(--line);color:var(--text);font-size:20px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-family:inherit}
+.level-name{flex:1;font-size:16px;color:var(--gold);font-weight:700}
+.counter{font-size:14px;color:var(--muted)}
+.progress{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:20px}
+.progress-fill{height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--olive),var(--gold));transition:width .35s ease}
+.qcard{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:var(--r);padding:18px;margin-bottom:16px}
+.badge{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;
+  background:rgba(124,140,85,.16);color:#B9C68C;border:1px solid rgba(124,140,85,.35);margin-bottom:10px}
+.badge.calc{background:rgba(201,178,124,.12);color:var(--gold);border-color:var(--line2)}
+.qtext{margin:0;font-size:18px;font-weight:600;line-height:1.85}
+.options{display:flex;flex-direction:column;gap:11px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:right;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:15px 14px;color:var(--text);font-family:inherit;font-size:16px;line-height:1.6;
+  cursor:pointer;transition:border-color .18s,background .18s,transform .12s}
+.opt:active{transform:scale(.99)}
+.opt .t{flex:1;text-align:right}
+.opt .k{width:28px;height:28px;flex:0 0 auto;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-size:14px;background:rgba(201,178,124,.1);color:var(--gold);border:1px solid var(--line2)}
+.opt.correct{border-color:rgba(94,140,97,.8);background:var(--ok-bg)}
+.opt.correct .k{background:rgba(94,140,97,.25);color:#B9DCB9;border-color:rgba(94,140,97,.6)}
+.opt.wrong{border-color:rgba(169,84,74,.8);background:var(--bad-bg)}
+.opt.wrong .k{background:rgba(169,84,74,.25);color:#EFC4BE;border-color:rgba(169,84,74,.6)}
+.opt.dim{opacity:.55}
+.opt[disabled]{cursor:default}
+.feedback{margin-top:16px}
+.fb-line{font-size:15px;font-weight:700;margin-bottom:6px}
+.fb-line.ok{color:#A9D0A9}
+.fb-line.no{color:#E3B0A8}
+.fb-explain{margin:0 0 16px;color:#CBD9E4;font-size:15px;line-height:1.85;
+  background:rgba(255,255,255,.035);border-right:3px solid var(--gold-dim);
+  padding:10px 12px;border-radius:10px}
+.btn{width:100%;border:none;border-radius:14px;padding:16px;font-family:inherit;
+  font-size:17px;font-weight:700;cursor:pointer;transition:transform .12s,opacity .2s}
+.btn:active{transform:scale(.99)}
+.btn.primary{background:linear-gradient(160deg,var(--olive),var(--olive-dk));color:#F4F7EC}
+.btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--gold);margin-top:10px}
+
+/* ---------- result ---------- */
+.res-title{text-align:center;font-size:20px;color:var(--gold);margin:8px 0 22px}
+.ring{width:190px;height:190px;border-radius:50%;margin:0 auto 20px;padding:12px;
+  background:conic-gradient(var(--gold) 0deg, var(--gold) 0deg, rgba(255,255,255,.08) 0deg);
+  transition:background .6s ease}
+.ring-in{width:100%;height:100%;border-radius:50%;background:var(--bg2);
+  display:flex;align-items:center;justify-content:center;flex-direction:column}
+#res-pct{font-size:46px;font-weight:700;line-height:1}
+#res-pct small{font-size:20px;color:var(--muted)}
+.res-score{text-align:center;font-size:18px;margin:0 0 6px}
+.res-rate{text-align:center;font-size:16px;color:var(--muted);margin:0 0 22px}
+.res-stats{display:flex;gap:12px;margin-bottom:24px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:14px;text-align:center}
+.stat b{display:block;font-size:24px}
+.stat span{font-size:13px;color:var(--muted)}
+.stat.ok b{color:#A9D0A9}
+.stat.bad b{color:#E3B0A8}
+
+/* ---------- about ---------- */
+h2{font-size:22px;margin:6px 0 18px}
+.about-card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:var(--r);padding:22px;text-align:center}
+.brand{font-size:22px;font-weight:700;margin:0}
+.ver{color:var(--muted);font-size:13px;margin:4px 0 0}
+.about-card hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+.sig-name{font-size:19px;font-weight:700;margin:0;color:var(--gold)}
+.sig-phone{font-size:17px;margin:4px 0 0;letter-spacing:1px;direction:ltr}
+.ded{font-size:15px;line-height:1.9;margin:0;color:#D6E2EC}
+.about-note{color:var(--muted);font-size:14px;line-height:1.9;margin:18px 0 6px}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(4,10,16,.72);display:flex;align-items:center;
+  justify-content:center;padding:22px;z-index:50}
+.modal[hidden]{display:none}
+.modal-box{background:var(--bg2);border:1px solid var(--line2);border-radius:var(--r);
+  padding:22px;max-width:340px;width:100%}
+.modal-box p{margin:0 0 18px;font-size:16px}
+.modal-row{display:flex;gap:10px}
+.modal-row .btn{padding:13px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <section id="screen-home" class="screen active">
+    <div class="hero">
+      <div class="logo">
+        <svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="15" stroke="#C9B27C" stroke-width="1.6"/>
+          <circle cx="24" cy="24" r="4" fill="#7C8C55"/>
+          <path d="M24 4v8M24 36v8M4 24h8M36 24h8" stroke="#C9B27C" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M9 39L15 33M39 39L33 33" stroke="#7C8C55" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1>كويز مساحة</h1>
+      <p class="tagline">اختبر نفسك في أساسيات المساحة قبل الامتحان</p>
+    </div>
+    <div class="levels" id="levels"></div>
+    <div class="home-foot">
+      <button class="link-btn" id="btn-about">عن التطبيق</button>
+    </div>
+  </section>
+
+  <section id="screen-quiz" class="screen">
+    <div class="quiz-head">
+      <button class="icon-btn" id="btn-exit" aria-label="رجوع">→</button>
+      <span class="level-name" id="quiz-level"></span>
+      <span class="counter" id="counter"></span>
+    </div>
+    <div class="progress"><div class="progress-fill" id="progress"></div></div>
+    <div class="qcard">
+      <span class="badge" id="qtype"></span>
+      <p class="qtext" id="qtext"></p>
+    </div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback" hidden>
+      <div class="fb-line" id="fb-line"></div>
+      <p class="fb-explain" id="fb-explain"></p>
+      <button class="btn primary" id="btn-next">السؤال التالي</button>
+    </div>
+  </section>
+
+  <section id="screen-result" class="screen">
+    <h2 class="res-title" id="res-level"></h2>
+    <div class="ring" id="ring"><div class="ring-in"><span id="res-pct"><span id="res-num">0</span><small>%</small></span></div></div>
+    <p class="res-score" id="res-score"></p>
+    <p class="res-rate" id="res-rate"></p>
+    <div class="res-stats">
+      <div class="stat ok"><b id="res-ok">0</b><span>إجابة صحيحة</span></div>
+      <div class="stat bad"><b id="res-bad">0</b><span>إجابة خاطئة</span></div>
+    </div>
+    <button class="btn primary" id="btn-retry">إعادة المستوى</button>
+    <button class="btn ghost" id="btn-home">المستويات</button>
+  </section>
+
+  <section id="screen-about" class="screen">
+    <h2>عن التطبيق</h2>
+    <div class="about-card">
+      <p class="brand">كويز مساحة</p>
+      <p class="ver">الإصدار 1.0</p>
+      <hr>
+      <p class="sig-name">محمد شمس الدين</p>
+      <p class="sig-phone">01006258567</p>
+      <hr>
+      <p class="ded">هذا العمل خالص لوجه الله تعالى — مجاني لكل من يحتاجه</p>
+    </div>
+    <p class="about-note">تطبيق تدريبي لطلبة المساحة: أسئلة نظرية وحسابية، تصحيح فوري وشرح لكل سؤال، وترتيب عشوائي في كل محاولة. يعمل بدون إنترنت.</p>
+    <button class="btn ghost" id="btn-about-back">رجوع</button>
+  </section>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box">
+      <p>تخرج من الاختبار وتفقد تقدمك الحالي؟</p>
+      <div class="modal-row">
+        <button class="btn primary" id="m-yes">خروج</button>
+        <button class="btn ghost" id="m-no" style="margin-top:0">استمرار</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+const QUESTIONS = [{"level": "مبتدئ", "type": "نظري", "q": "ما وحدة قياس المسافات في أعمال المساحة المدنية؟", "options": ["المتر", "الفدان", "الدرجة", "القيراط"], "answer": 0, "explain": "المسافات تُقاس بالمتر وأجزائه، أما الفدان والقيراط فهما وحدتا مساحة، والدرجة وحدة زاوية."}, {"level": "مبتدئ", "type": "نظري", "q": "الجهاز الذي يقيس الزوايا الأفقية والرأسية والمسافات في وقت واحد هو:", "options": ["التوتال ستيشن", "الميزان", "الشريط", "البوصلة"], "answer": 0, "explain": "التوتال ستيشن يجمع قياس الزوايا والمسافات في جهاز واحد ويحسب الإحداثيات والمناسيب."}, {"level": "مبتدئ", "type": "نظري", "q": "القامة (Staff) تُستخدم أساسًا مع جهاز:", "options": ["الميزان", "البوصلة", "الشريط", "جهاز تحديد المواقع GPS"], "answer": 0, "explain": "القامة عصا مدرجة تُقرأ عليها القراءات مع الميزان لقياس فروق المناسيب بين النقاط."}, {"level": "مبتدئ", "type": "نظري", "q": "الفدان الواحد يساوي كم قيراطًا؟", "options": ["24 قيراطًا", "12 قيراطًا", "48 قيراطًا", "100 قيراط"], "answer": 0, "explain": "الفدان = 24 قيراطًا، والقيراط = 24 سهمًا، والفدان = 4200 متر مربع."}, {"level": "مبتدئ", "type": "نظري", "q": "يعتمد الميزان في قياس فروق المناسيب على تكوين خط نظر:", "options": ["أفقي ثابت بعد ضبط الجهاز", "رأسي تمامًا", "مائل بزاوية 45 درجة", "متغير مع كل قراءة"], "answer": 0, "explain": "بعد ضبط فقاعة التسوية يصبح خط النظر أفقيًا، فتكون كل قراءة ارتفاعًا رأسيًا من الأرض إلى خط النظر."}, {"level": "مبتدئ", "type": "نظري", "q": "في الميزان، تُؤخذ القراءة الخلفية (Backsight) على نقطة:", "options": ["معلومة المنسوب", "مجهولة المنسوب", "اختيارية", "بعيدة عن الجهاز"], "answer": 0, "explain": "القراءة الخلفية تُؤخذ على نقطة ثابتة معلومة المنسوب (روبير) منها نحسب ارتفاع الجهاز."}, {"level": "مبتدئ", "type": "نظري", "q": "القراءة الأصغر على القامة تعني أن النقطة:", "options": ["أعلى منسوبًا", "أقل منسوبًا", "لا علاقة لها بالمنسوب", "مساوية لمنسوب الجهاز"], "answer": 0, "explain": "القراءة تُقاس من الأرض إلى خط النظر، فكلما ارتفعت الأرض قلّت القراءة. القراءة الأصغر = نقطة أعلى."}, {"level": "مبتدئ", "type": "نظري", "q": "وحدة قياس الزوايا في أجهزة المساحة هي:", "options": ["الدرجة (وجزء من الدقيقة والثانية)", "المتر", "الفدان", "الكيلوجرام"], "answer": 0, "explain": "الزوايا تُقاس بالدرجة، والدرجة 60 دقيقة، والدقيقة 60 ثانية."}, {"level": "مبتدئ", "type": "حسابي", "q": "منسوب نقطة معلومة 50.000 م، وقراءة القامة عليها 1.250 م، ثم قراءة أمامية على نقطة أخرى 2.100 م. ما منسوب النقطة الأخرى؟", "options": ["49.150", "51.250", "48.900", "49.500"], "answer": 0, "explain": "ارتفاع الجهاز = 50.000 + 1.250 = 51.250 م، ومنسوب النقطة = 51.250 − 2.100 = 49.150 م."}, {"level": "مبتدئ", "type": "حسابي", "q": "منسوب نقطة معلومة 20.000 م وقراءة القامة عليها 1.500 م. ما ارتفاع الجهاز (HI)؟", "options": ["21.500", "18.500", "20.150", "21.000"], "answer": 0, "explain": "ارتفاع الجهاز = منسوب النقطة المعلومة + القراءة الخلفية = 20.000 + 1.500 = 21.500 م."}, {"level": "مبتدئ", "type": "حسابي", "q": "ارتفاع الجهاز 21.500 م، والقراءة الأمامية على نقطة 1.800 م. ما منسوب النقطة؟", "options": ["19.700", "23.300", "19.800", "20.700"], "answer": 0, "explain": "منسوب النقطة = ارتفاع الجهاز − القراءة الأمامية = 21.500 − 1.800 = 19.700 م."}, {"level": "مبتدئ", "type": "حسابي", "q": "قطعة أرض مساحتها 3 أفدنة. ما مساحتها بالمتر المربع (الفدان = 4200 م²)؟", "options": ["12600", "4200", "6300", "8400"], "answer": 0, "explain": "المساحة = 3 × 4200 = 12600 متر مربع."}, {"level": "مبتدئ", "type": "حسابي", "q": "مساحة 2 قيراط. ما تعادلها بالمتر المربع (القيراط = 175 م²)؟", "options": ["350", "175", "700", "3500"], "answer": 0, "explain": "المساحة = 2 × 175 = 350 متر مربع."}, {"level": "مبتدئ", "type": "حسابي", "q": "السهم الواحد = 7.29 م². كم مترًا مربعًا في 5 أسهم؟", "options": ["36.45", "29.16", "43.74", "35.00"], "answer": 0, "explain": "المساحة = 5 × 7.29 = 36.45 متر مربع (والسهم = ربع القيراط)."}, {"level": "متوسط", "type": "حسابي", "q": "منسوب نقطة روبير 12.500 م، القراءة الخلفية 1.320 م، والقراءة الأمامية على نقطة أخرى 2.045 م. ما منسوب النقطة الأخرى؟", "options": ["11.775", "11.125", "13.865", "12.275"], "answer": 0, "explain": "ارتفاع الجهاز = 12.500 + 1.320 = 13.820 م، والمنسوب = 13.820 − 2.045 = 11.775 م."}, {"level": "متوسط", "type": "حسابي", "q": "ارتفاع الجهاز 15.000 م، والمطلوب منسوب 13.200 م. ما القراءة التي يجب أن تُقرأ على القامة؟", "options": ["1.800", "1.700", "2.800", "0.800"], "answer": 0, "explain": "القراءة = ارتفاع الجهاز − المنسوب المطلوب = 15.000 − 13.200 = 1.800 م."}, {"level": "متوسط", "type": "حسابي", "q": "خط بطول 120 م بميل 1.5% هبوطًا. ما فرق المنسوب بين طرفي الخط؟", "options": ["1.800", "1.500", "0.150", "3.600"], "answer": 0, "explain": "فرق المنسوب = المسافة × الميل = 120 × 0.015 = 1.800 م."}, {"level": "متوسط", "type": "حسابي", "q": "منسوب بداية خط 20.000 م وميله −0.8%، وطوله 75 م. ما منسوب نهاية الخط؟", "options": ["19.400", "20.000", "20.600", "19.040"], "answer": 0, "explain": "الهبوط = 75 × 0.008 = 0.600 م، والمنسوب = 20.000 − 0.600 = 19.400 م."}, {"level": "متوسط", "type": "حسابي", "q": "قطعة أرض مساحتها 1400 م². ما مساحتها بالقيراط (القيراط = 175 م²)؟", "options": ["8", "7", "9", "6"], "answer": 0, "explain": "عدد القيراط = 1400 ÷ 175 = 8 قيراط."}, {"level": "متوسط", "type": "حسابي", "q": "مثلث قاعدته 30 م وارتفاعه 20 م. ما مساحته؟", "options": ["300", "600", "450", "50"], "answer": 0, "explain": "مساحة المثلث = ½ × القاعدة × الارتفاع = ½ × 30 × 20 = 300 م²."}, {"level": "متوسط", "type": "حسابي", "q": "قطعة أرض مساحتها 6300 م². ما مساحتها بالفدان والقيراط؟", "options": ["1 فدان و12 قيراط", "1 فدان و6 قيراط", "2 فدان و6 قيراط", "1 فدان و18 قيراط"], "answer": 0, "explain": "6300 − 4200 = 2100 م²، و2100 ÷ 175 = 12 قيراط، إذن المساحة = 1 فدان و12 قيراط."}, {"level": "متوسط", "type": "حسابي", "q": "النقطة A إحداثياتها (1000.000 شمالًا، 2000.000 شرقًا) والنقطة B (1030.000 شمالًا، 2040.000 شرقًا). ما المسافة الأفقية بينهما؟", "options": ["50.000", "70.000", "10.000", "51.000"], "answer": 0, "explain": "فرق الشمالي = 30 م وفرق الشرقي = 40 م، والمسافة = الجذر التربيعي (30² + 40²) = 50.000 م."}, {"level": "متوسط", "type": "حسابي", "q": "ثلاث قراءات على القامة: 1.250 و1.300 و1.350. ما متوسطها؟", "options": ["1.300", "1.290", "1.320", "1.310"], "answer": 0, "explain": "المتوسط = (1.250 + 1.300 + 1.350) ÷ 3 = 3.900 ÷ 3 = 1.300 م."}, {"level": "متوسط", "type": "حسابي", "q": "فرق منسوب بين نقطتين 0.750 م على مسافة أفقية 50 م. ما نسبة الميل؟", "options": ["1.5%", "0.15%", "15%", "1.25%"], "answer": 0, "explain": "الميل % = (فرق المنسوب ÷ المسافة) × 100 = (0.750 ÷ 50) × 100 = 1.5%."}, {"level": "متوسط", "type": "حسابي", "q": "قطعة أرض مساحتها 1.5 فدان. ما مساحتها بالقيراط؟", "options": ["36", "18", "30", "12"], "answer": 0, "explain": "عدد القيراط = 1.5 × 24 = 36 قيراطًا."}, {"level": "متوسط", "type": "نظري", "q": "الهدف من ضبط الجهاز أفقيًا (Leveling) هو:", "options": ["جعل المحور الرأسي رأسيًا وخط النظر أفقيًا", "قياس الزوايا الأفقية", "تحديد اتجاه الشمال", "تصفير عدسة التلسكوب"], "answer": 0, "explain": "ضبط الفقاعة يجعل المحور الرأسي للجهاز رأسيًا، وبالتالي يصبح خط النظر أفقيًا وتصح القراءات."}, {"level": "متوسط", "type": "نظري", "q": "في جدول الميزان، (مجموع القراءات الخلفية − مجموع القراءات الأمامية) يساوي:", "options": ["فرق المنسوب بين أول نقطة وآخر نقطة", "ارتفاع الجهاز", "طول المسار المقاس", "متوسط القراءات"], "answer": 0, "explain": "هذا هو ضابط الحساب في جدول الميزان: الفرق بين مجموع الخلفيات ومجموع الأماميات = فرق منسوب أول وآخر نقطة."}, {"level": "متوسط", "type": "حسابي", "q": "منسوب نقطة 25.000 م، قراءة خلفية عليها 1.100 م، وقراءة أمامية على نقطة أخرى 0.850 م. ما منسوب النقطة الأخرى؟", "options": ["25.250", "24.750", "25.750", "26.950"], "answer": 0, "explain": "ارتفاع الجهاز = 25.000 + 1.100 = 26.100 م، والمنسوب = 26.100 − 0.850 = 25.250 م."}, {"level": "متوسط", "type": "نظري", "q": "المنسوب (Level) لأي نقطة هو:", "options": ["ارتفاع النقطة بالنسبة لمستوى إسناد ثابت", "المسافة الأفقية من نقطة البداية", "طول القامة المستخدمة", "قراءة الجهاز على النقطة"], "answer": 0, "explain": "المنسوب ارتفاع رأسي مقاس من مستوى إسناد ثابت (مثل سطح البحر)، وتُبنى عليه كل حسابات الميزان."}, {"level": "متوسط", "type": "نظري", "q": "الوحدات القانونية لمساحة الأراضي في مصر هي:", "options": ["الفدان وقيراطه وسهمه", "المتر المربع فقط", "الهكتار والدونم", "الكيلومتر المربع"], "answer": 0, "explain": "الفدان = 4200 م²، والقيراط = 175 م² (1/24 فدان)، والسهم = 7.29 م² (1/24 قيراط)."}, {"level": "متقدم", "type": "حسابي", "q": "المحطة الأولى: منسوب روبير 50.000 م، قراءة خلفية 1.450 م، وقراءة أمامية على النقطة (أ) 2.100 م. ثم نُقل الجهاز فوق النقطة (أ): قراءة خلفية 1.200 م، وقراءة أمامية على النقطة (ب) 0.900 م. ما منسوب النقطة (ب)؟", "options": ["49.650", "49.350", "50.550", "50.250"], "answer": 0, "explain": "المحطة 1: HI = 51.450، ومنسوب (أ) = 49.350. المحطة 2: HI = 49.350 + 1.200 = 50.550، ومنسوب (ب) = 50.550 − 0.900 = 49.650 م."}, {"level": "متقدم", "type": "حسابي", "q": "خط مواسير يبدأ عند منسوب قاع 18.000 م بميل −0.5%، وارتفاع الجهاز 19.500 م. ما القراءة على القامة عند بُعد 60 م من البداية لضبط قاع الماسورة؟", "options": ["1.800", "1.500", "2.100", "1.200"], "answer": 0, "explain": "منسوب القاع عند 60 م = 18.000 − (60 × 0.005) = 17.700 م، والقراءة = 19.500 − 17.700 = 1.800 م."}, {"level": "متقدم", "type": "حسابي", "q": "قطعة أرض مساحتها 2 فدان و13 قيراطًا و12 سهمًا (الفدان 4200 م²، القيراط 175 م²، السهم 7.29 م²). ما مساحتها بالمتر المربع؟", "options": ["10762.48", "10675.00", "10750.00", "10800.00"], "answer": 0, "explain": "8400 + 2275 + 87.48 = 10762.48 م²."}, {"level": "متقدم", "type": "حسابي", "q": "قطعة أرض مساحتها 1.5 فدان تُقسم بالتساوي على 3 شركاء. ما نصيب كل شريك بالقيراط؟", "options": ["12", "8", "9", "18"], "answer": 0, "explain": "المساحة = 1.5 × 24 = 36 قيراطًا، ونصيب الشريك = 36 ÷ 3 = 12 قيراطًا (نصف فدان)."}, {"level": "متقدم", "type": "حسابي", "q": "ميل خط 1 : 50. ما نسبة هذا الميل بالمئوية؟", "options": ["2%", "0.2%", "5%", "0.5%"], "answer": 0, "explain": "الميل 1:50 يعني هبوط 1 متر كل 50 مترًا، والنسبة = (1 ÷ 50) × 100 = 2%."}, {"level": "متقدم", "type": "حسابي", "q": "من نقطة الوقوف: فرق الشمالي للنقطة الهدف 30 م وفرق الشرقي 40 م. ما زاوية الاتجاه (من الشمال) تقريبًا؟", "options": ["53°08′", "36°52′", "45°00′", "60°00′"], "answer": 0, "explain": "زاوية الاتجاه = ظل عكسي (40 ÷ 30) = 53.13° ≈ 53°08′."}, {"level": "متقدم", "type": "حسابي", "q": "مسافة مائلة 100 م بزاوية ارتفاع 30 درجة. ما المسافة الأفقية؟", "options": ["86.60", "50.00", "57.74", "100.00"], "answer": 0, "explain": "المسافة الأفقية = المسافة المائلة × جيب تمام الزاوية = 100 × 0.8660 = 86.60 م."}, {"level": "متقدم", "type": "حسابي", "q": "مسافة مائلة 50 م بزاوية ارتفاع 10 درجات. ما فرق المنسوب بين طرفيها؟", "options": ["8.68", "49.24", "8.00", "5.00"], "answer": 0, "explain": "فرق المنسوب = المسافة المائلة × جيب الزاوية = 50 × 0.1736 = 8.68 م."}, {"level": "متقدم", "type": "حسابي", "q": "في جدول ميزان: مجموع القراءات الخلفية 5.450 م ومجموع القراءات الأمامية 4.900 م. ما فرق المنسوب بين أول وآخر نقطة؟", "options": ["0.550", "0.450", "1.550", "0.650"], "answer": 0, "explain": "الفرق = 5.450 − 4.900 = 0.550 م، ولأن الخلفيات أكبر فآخر نقطة أعلى من الأولى."}, {"level": "متقدم", "type": "حسابي", "q": "شبه منحرف قاعدتاه 20 م و30 م وارتفاعه 15 م. ما مساحته؟", "options": ["375", "300", "450", "750"], "answer": 0, "explain": "المساحة = ½ × (20 + 30) × 15 = 25 × 15 = 375 م²."}, {"level": "متقدم", "type": "حسابي", "q": "منسوب بطن الماسورة 12.500 م وقطرها الداخلي 0.600 م. ما منسوب ضهر الماسورة من الداخل؟", "options": ["13.100", "11.900", "13.700", "12.200"], "answer": 0, "explain": "ضهر الماسورة (الداخلي) = منسوب البطن + القطر الداخلي = 12.500 + 0.600 = 13.100 م."}, {"level": "متقدم", "type": "نظري", "q": "القياس العكسي (Resection) يُستخدم في:", "options": ["تحديد إحداثيات نقطة وقوف الجهاز من نقاط معلومة", "تحديد نقطة مجهولة من نقطة معلومة واحدة", "قياس المسافة المائلة", "ضبط الجهاز أفقيًا"], "answer": 0, "explain": "في القياس العكسي نقيس زوايا (أو مسافات) لثلاث نقاط معلومة أو أكثر، ومنها نحسب إحداثيات نقطة وقوف الجهاز نفسها."}, {"level": "متقدم", "type": "حسابي", "q": "قطعة أرض رؤوسها بالإحداثيات: (0,0) و(50,0) و(60,30) و(10,40) بالأمتار. ما مساحتها؟", "options": ["1800", "1500", "2100", "2400"], "answer": 0, "explain": "بطريقة الإحداثيات (الشرائط): المساحة = ½ × مجموع (س₁×ص₂ − س₂×ص₁) = ½ × 3600 = 1800 م²."}, {"level": "متقدم", "type": "نظري", "q": "عند نقل الجهاز إلى محطة جديدة، تُؤخذ على نقطة التحويل قراءتان: أمامية قبل النقل وخلفية بعده. الغرض من ذلك هو:", "options": ["الحفاظ على استمرارية المناسيب بين المحطتين", "قياس المسافة بين المحطتين", "ضبط زاوية الجهاز", "حساب متوسط القراءات"], "answer": 0, "explain": "نقطة التحويل تنتقل بها المنسوب من المحطة القديمة إلى الجديدة: نحسب منسوبها بالقراءة الأمامية، ثم نبني عليها ارتفاع الجهاز الجديد بالقراءة الخلفية."}, {"level": "متقدم", "type": "نظري", "q": "الفرق بين الزاوية الأفقية والزاوية الرأسية أن:", "options": ["الأفقية تُقاس في المستوى الأفقي، والرأسية تُقاس في المستوى الرأسي (ارتفاع أو انخفاض)", "الأفقية تُقاس في المستوى الرأسي والرأسية في الأفقي", "كلتاهما تُقاسان في المستوى الأفقي", "الزاوية الرأسية لا تُقاس في المساحة"], "answer": 0, "explain": "الزاوية الأفقية بين خطين في المستوى الأفقي، والزاوية الرأسية هي زاوية الارتفاع أو الانخفاض في المستوى الرأسي."}, {"level": "متقدم", "type": "نظري", "q": "لضبط قاع ماسورة على منسوب مطلوب، تُحسب القراءة المطلوبة على القامة من:", "options": ["منسوب القاع المطلوب وارتفاع الجهاز", "قطر الماسورة فقط", "طول القامة المستخدمة", "المسافة بين النقطتين فقط"], "answer": 0, "explain": "القراءة المطلوبة = ارتفاع الجهاز − منسوب القاع المطلوب، ثم تُقارن بالقراءة الفعلية لمعرفة عمق الحفر أو الردم."}];
+
+const LEVELS = [
+  {id:"مبتدئ", desc:"الأجهزة، الوحدات، القراءات الأساسية", dot:"#7C8C55"},
+  {id:"متوسط", desc:"حسابات المناسيب والميول والمساحات", dot:"#C9B27C"},
+  {id:"متقدم", desc:"جدول الميزان، المواسير، الإحداثيات", dot:"#9E6F4F"}
+];
+
+const KEYS = ["أ","ب","ج","د"];
+let state = {level:null, list:[], idx:0, right:0, answered:false};
+
+function $(id){return document.getElementById(id);}
+function show(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  $("screen-"+id).classList.add("active");
+  window.scrollTo(0,0);
+}
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function bestOf(level){try{return parseInt(localStorage.getItem("quiz_best_v1_"+level)||"0",10)||0;}catch(e){return 0;}}
+function setBest(level,pct){try{if(pct>bestOf(level))localStorage.setItem("quiz_best_v1_"+level,String(pct));}catch(e){}}
+
+function renderHome(){
+  const box = $("levels");
+  box.innerHTML = "";
+  LEVELS.forEach(lv=>{
+    const pool = QUESTIONS.filter(q=>q.level===lv.id);
+    const best = bestOf(lv.id);
+    const b = document.createElement("button");
+    b.className = "level-card";
+    b.innerHTML =
+      '<div class="lc-top">'+
+        '<span class="lc-dot" style="background:'+lv.dot+'"></span>'+
+        '<span class="lc-title">'+lv.id+'</span>'+
+        '<span class="lc-count">'+pool.length+' سؤال</span>'+
+      '</div>'+
+      '<p class="lc-desc">'+lv.desc+'</p>'+
+      (best? '<div class="lc-best" style="display:block">أفضل نتيجة: '+best+'%</div>' : '');
+    b.addEventListener("click", ()=>startLevel(lv.id));
+    box.appendChild(b);
+  });
+}
+
+function startLevel(level){
+  state.level = level;
+  state.list = shuffle(QUESTIONS.filter(q=>q.level===level).map(q=>{
+    const order = shuffle(q.options.map((t,i)=>({t,i})));
+    return {q:q.q, type:q.type, explain:q.explain,
+            options:order.map(o=>o.t), answer:order.findIndex(o=>o.i===q.answer)};
+  }));
+  state.idx = 0; state.right = 0;
+  show("quiz");
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const item = state.list[state.idx];
+  state.answered = false;
+  $("quiz-level").textContent = state.level;
+  $("counter").textContent = "سؤال " + (state.idx+1) + " من " + state.list.length;
+  $("progress").style.width = ((state.idx)/state.list.length*100) + "%";
+  $("qtype").textContent = item.type;
+  $("qtype").className = "badge" + (item.type==="حسابي" ? " calc" : "");
+  $("qtext").textContent = item.q;
+  $("feedback").hidden = true;
+
+  const box = $("options");
+  box.innerHTML = "";
+  item.options.forEach((txt,i)=>{
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = '<span class="k">'+KEYS[i]+'</span><span class="t">'+txt+'</span>';
+    b.addEventListener("click", ()=>choose(i));
+    box.appendChild(b);
+  });
+  window.scrollTo(0,0);
+}
+
+function choose(i){
+  if(state.answered) return;
+  state.answered = true;
+  const item = state.list[state.idx];
+  const btns = Array.from($("options").children);
+  btns.forEach((b,k)=>{
+    b.disabled = true;
+    if(k===item.answer) b.classList.add("correct");
+    else if(k===i) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  const ok = i===item.answer;
+  if(ok) state.right++;
+  $("fb-line").textContent = ok ? "إجابة صحيحة" : "الإجابة الصحيحة: " + item.options[item.answer];
+  $("fb-line").className = "fb-line " + (ok ? "ok" : "no");
+  $("fb-explain").textContent = item.explain;
+  $("btn-next").textContent = (state.idx === state.list.length-1) ? "عرض النتيجة" : "السؤال التالي";
+  $("feedback").hidden = false;
+  $("progress").style.width = ((state.idx+1)/state.list.length*100) + "%";
+}
+
+function next(){
+  if(state.idx < state.list.length-1){ state.idx++; renderQuestion(); }
+  else finish();
+}
+
+function finish(){
+  const n = state.list.length, pct = Math.round(state.right/n*100);
+  $("res-level").textContent = "نتيجة مستوى " + state.level;
+  $("res-num").textContent = pct;
+  $("res-score").textContent = state.right + " من " + n;
+  let rate = "";
+  if(pct>=90) rate = "ممتاز — جاهز للامتحان";
+  else if(pct>=75) rate = "جيد جدًا — باقي مراجعة بسيطة";
+  else if(pct>=50) rate = "مقبول — راجع الشرح وأعد المحاولة";
+  else rate = "محتاج مذاكرة — ابدأ بالمستوى المبتدئ";
+  $("res-rate").textContent = rate;
+  $("res-ok").textContent = state.right;
+  $("res-bad").textContent = n - state.right;
+  const deg = pct*3.6;
+  $("ring").style.background =
+    "conic-gradient(var(--gold) 0deg, var(--gold) "+deg+"deg, rgba(255,255,255,.08) "+deg+"deg)";
+  setBest(state.level, pct);
+  show("result");
+}
+
+function askExit(){
+  if(state.answered || state.idx>0 || true){ $("modal").hidden = false; }
+}
+
+$("btn-next").addEventListener("click", next);
+$("btn-exit").addEventListener("click", askExit);
+$("m-no").addEventListener("click", ()=>{ $("modal").hidden = true; });
+$("m-yes").addEventListener("click", ()=>{ $("modal").hidden = true; renderHome(); show("home"); });
+$("btn-retry").addEventListener("click", ()=>startLevel(state.level));
+$("btn-home").addEventListener("click", ()=>{ renderHome(); show("home"); });
+$("btn-about").addEventListener("click", ()=>show("about"));
+$("btn-about-back").addEventListener("click", ()=>{ renderHome(); show("home"); });
+
+window.__androidBack = function(){
+  const modal = $("modal");
+  if(!modal.hidden){ modal.hidden = true; return true; }
+  if($("screen-quiz").classList.contains("active")){ askExit(); return true; }
+  if($("screen-about").classList.contains("active") || $("screen-result").classList.contains("active")){
+    renderHome(); show("home"); return true;
+  }
+  return false;
+};
+
+renderHome();
+</script>
+</body>
+</html>
