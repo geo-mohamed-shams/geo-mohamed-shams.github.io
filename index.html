@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محمد شمس الدين — أدوات مساحة مجانية</title>
+<meta name="description" content="محمد شمس الدين — أدوات مساحة مجانية للمهندسين والطلبة: حاسبة الحفر والردم ومناسيب المواسير، ومحاكي جهاز سوكيا 102.">
+<meta name="theme-color" content="#0b1826">
+<meta property="og:title" content="محمد شمس الدين">
+<meta property="og:description" content="أدوات مساحة مجانية للمهندسين والطلبة.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://geo-mohamed-shams.surge.sh/photo.jpg">
+<meta property="og:url" content="https://geo-mohamed-shams.surge.sh/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1826'/%3E%3Cpath d='M32 14v26M32 40 20 52M32 40l12 12M18 24h28' stroke='%23c2a06a' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#081320;
+    --navy-900:#0b1826;
+    --navy-800:#0f2031;
+    --navy-700:#16293b;
+    --gold:#c2a06a;
+    --gold-soft:#d8bf94;
+    --olive:#7d8c5c;
+    --olive-soft:#95a37a;
+    --text:#eef2f6;
+    --muted:#9fb0be;
+    --line:rgba(194,160,106,.18);
+    --panel:rgba(255,255,255,.035);
+    --radius:18px;
+    --shadow:0 18px 45px -25px rgba(0,0,0,.9);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 520px at 85% -10%, rgba(125,140,92,.16), transparent 65%),
+      radial-gradient(760px 460px at 5% 8%, rgba(194,160,106,.10), transparent 60%),
+      var(--navy-900);
+    color:var(--text);
+    font-family:'IBM Plex Sans Arabic','Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+    font-size:16px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 78%);
+    -webkit-mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 78%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{position:relative;z-index:1;width:100%;max-width:1060px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header.site{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:blur(12px);
+    background:rgba(8,19,32,.82);
+    border-bottom:1px solid rgba(194,160,106,.12);
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;color:var(--text);text-decoration:none;font-size:15px}
+  .brand svg{width:26px;height:26px;flex:none}
+  nav.links{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+  nav.links::-webkit-scrollbar{display:none}
+  nav.links a{
+    color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;
+    padding:7px 11px;border-radius:10px;white-space:nowrap;transition:color .2s,background .2s;
+  }
+  nav.links a:hover{color:var(--gold-soft);background:rgba(194,160,106,.08)}
+
+  /* Hero */
+  .hero{padding-top:64px;padding-bottom:48px;position:relative}
+  .hero .inner{display:grid;gap:34px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--olive-soft);font-size:13px;font-weight:600;letter-spacing:.6px;
+    border:1px solid rgba(125,140,92,.35);background:rgba(125,140,92,.10);
+    padding:5px 13px;border-radius:999px;
+  }
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--olive-soft);display:block}
+  h1{
+    font-family:'Cairo','IBM Plex Sans Arabic',sans-serif;
+    font-size:clamp(34px,9vw,58px);
+    line-height:1.15;margin:16px 0 6px;font-weight:700;letter-spacing:-.5px;
+    background:linear-gradient(180deg,#ffffff 20%,var(--gold-soft) 130%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .role{font-size:clamp(17px,4.6vw,21px);color:var(--gold);font-weight:600;margin:0 0 14px}
+  .tagline{color:var(--muted);font-size:16px;max-width:52ch;margin:0 0 24px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;padding:0;margin:0;list-style:none}
+  .chips li{
+    font-size:13px;color:#cfdae3;background:var(--panel);
+    border:1px solid rgba(255,255,255,.07);border-radius:999px;padding:6px 13px;
+  }
+  .emblem{display:flex;justify-content:center}
+  .emblem svg{width:min(280px,74vw);height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.45))}
+
+  /* Sections */
+  section{padding:46px 0;position:relative;scroll-margin-top:78px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+  h2{
+    font-family:'Cairo','IBM Plex Sans Arabic',sans-serif;
+    font-size:clamp(22px,5.6vw,28px);margin:0;font-weight:700;color:#fff;
+  }
+  .sec-head .line{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  .sec-note{color:var(--muted);font-size:15px;margin:0 0 24px}
+  .prose p{color:#c9d5de;margin:0 0 14px;max-width:70ch}
+  .bio-wrap{display:grid;gap:20px;align-items:start}
+  .portrait{margin:14px 0 0;display:flex;justify-content:center;order:-1}
+  .portrait img{
+    width:136px;height:136px;border-radius:50%;object-fit:cover;
+    border:2px solid rgba(194,160,106,.55);
+    box-shadow:0 18px 38px -22px rgba(0,0,0,.95);
+    background:var(--navy-800);
+  }
+  .bio-list{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:9px;max-width:70ch}
+  .bio-list li{position:relative;padding-right:22px;color:#c9d5de;font-size:15.5px}
+  .bio-list li::before{content:"";position:absolute;right:5px;top:.78em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  .facts{display:grid;grid-template-columns:1fr;gap:12px;margin-top:24px;padding:0;list-style:none}
+  .facts li{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:14px 16px}
+  .facts svg{width:20px;height:20px;flex:none;margin-top:5px;color:var(--gold)}
+  .facts b{display:block;font-size:14px;color:#fff;font-weight:600}
+  .facts span{font-size:13.5px;color:var(--muted)}
+
+  /* Tools */
+  .tools{display:grid;grid-template-columns:1fr;gap:16px}
+  .tool{
+    position:relative;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+    border:1px solid rgba(194,160,106,.16);border-radius:var(--radius);
+    padding:22px;box-shadow:var(--shadow);overflow:hidden;
+    transition:transform .25s ease,border-color .25s ease;
+  }
+  .tool::after{
+    content:"";position:absolute;inset:auto -30% -60% auto;width:220px;height:220px;
+    background:radial-gradient(circle,rgba(194,160,106,.14),transparent 70%);pointer-events:none;
+  }
+  .tool:hover{transform:translateY(-3px);border-color:rgba(194,160,106,.34)}
+  .tool .ico{
+    width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+    background:rgba(125,140,92,.14);border:1px solid rgba(125,140,92,.3);color:var(--gold-soft);margin-bottom:14px;
+  }
+  .tool .ico svg{width:24px;height:24px}
+  .tool h3{font-size:18px;margin:0 0 8px;font-weight:600;color:#fff;line-height:1.5}
+  .tool p{color:#bccbd6;font-size:14.5px;margin:0 0 16px}
+  .tool .foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .chip{
+    font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;
+    background:rgba(194,160,106,.12);border:1px solid rgba(194,160,106,.32);color:var(--gold-soft);
+  }
+  .chip.ghost{background:transparent;border-color:rgba(255,255,255,.12);color:var(--muted);font-weight:500}
+
+  /* Contact */
+  .contact{display:grid;gap:16px;background:var(--panel);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);padding:24px}
+  .contact-actions{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+  .contact p{margin:0;color:var(--muted);font-size:15px}
+  .phone-slot{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    border:1px dashed rgba(194,160,106,.4);border-radius:14px;padding:14px 18px;
+    background:rgba(194,160,106,.05);
+  }
+  .phone-slot .label{font-size:14px;color:#dbe4ea;font-weight:600}
+  .phone-slot .value{font-size:16px;color:var(--gold-soft);font-weight:600;text-decoration:none;letter-spacing:1px}
+  .phone-slot .value:hover{text-decoration:underline}
+  .wa-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    margin-top:4px;padding:12px 20px;border-radius:12px;text-decoration:none;
+    background:linear-gradient(180deg,rgba(194,160,106,.22),rgba(194,160,106,.12));
+    border:1px solid rgba(194,160,106,.42);color:#f4ead8;font-weight:600;font-size:14.5px;
+    transition:background .2s,border-color .2s,transform .2s;
+  }
+  .wa-btn:hover{background:rgba(194,160,106,.28);border-color:rgba(194,160,106,.6);transform:translateY(-2px)}
+  .wa-btn{margin-top:0}
+  .wa-btn svg{width:19px;height:19px}
+
+  /* Footer */
+  footer{border-top:1px solid rgba(194,160,106,.14);margin-top:26px;padding:34px 0 44px;text-align:center}
+  footer .dedication{
+    font-family:'Cairo','IBM Plex Sans Arabic',sans-serif;
+    font-size:clamp(17px,4.4vw,20px);color:var(--gold-soft);font-weight:600;margin:0 0 8px;
+  }
+  footer .dua{color:var(--muted);font-size:14.5px;margin:0 auto;max-width:44ch}
+  footer .copy{color:rgba(159,176,190,.6);font-size:12.5px;margin:18px 0 0;letter-spacing:.4px}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .tool:hover,.wa-btn:hover{transform:none}
+  }
+
+  @media (max-width:520px){
+    .bar{height:60px}
+    .brand{font-size:12.5px;gap:8px}
+    .brand span{white-space:nowrap}
+    .brand svg{width:22px;height:22px}
+    nav.links{gap:2px}
+    nav.links a{font-size:12px;padding:6px 7px}
+    h1{font-size:clamp(25px,8.2vw,40px);letter-spacing:-.8px}
+    .emblem svg{width:min(210px,58vw)}
+    .hero{padding-top:44px;padding-bottom:32px}
+  }
+
+  @media (min-width:720px){
+    .hero{padding:88px 0 64px}
+    .hero .inner{grid-template-columns:1.15fr .85fr;gap:40px}
+    .facts{grid-template-columns:repeat(2,1fr)}
+    .bio-wrap{grid-template-columns:1fr auto;gap:44px;align-items:start;max-width:980px;margin-inline:auto}
+    .portrait{order:0;margin-top:34px}
+    .portrait img{width:230px;height:230px}
+    .tools{grid-template-columns:1fr 1fr;gap:20px}
+    .contact{grid-template-columns:1fr auto;align-items:center;gap:24px}
+    .contact-actions{min-width:320px}
+    section{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f2031"/><path d="M32 14v26M32 40 20 52M32 40l12 12M18 24h28" stroke="#c2a06a" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg>
+      <span>محمد شمس الدين</span>
+    </a>
+    <nav class="links" aria-label="أقسام الموقع">
+      <a href="#about">نبذة</a>
+      <a href="#tools">الأدوات</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="inner">
+      <div>
+        <span class="eyebrow"><i></i> أدوات مساحة مجانية</span>
+        <h1>محمد شمس الدين</h1>
+        <p class="tagline">أبني أدوات مساحة مجانية للمهندسين والطلبة.</p>
+        <ul class="chips">
+          <li>توتال ستيشن سوكيا 102</li>
+          <li>حسابات الحفر والردم</li>
+          <li>أدوات مجانية</li>
+        </ul>
+      </div>
+      <div class="emblem" aria-hidden="true">
+        <svg viewBox="0 0 320 300" fill="none">
+          <circle cx="160" cy="150" r="118" stroke="#c2a06a" stroke-opacity=".18" stroke-dasharray="4 8"/>
+          <circle cx="160" cy="150" r="88" stroke="#7d8c5c" stroke-opacity=".18"/>
+          <!-- tripod -->
+          <path d="M160 128v96M160 224 108 268M160 224l52 44" stroke="#7d8c5c" stroke-width="4" stroke-linecap="round"/>
+          <path d="M160 196l-26 34M160 196l26 34" stroke="#7d8c5c" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+          <!-- instrument body -->
+          <rect x="124" y="92" width="72" height="42" rx="9" stroke="#c2a06a" stroke-width="4"/>
+          <path d="M124 106h-14M196 106h14" stroke="#c2a06a" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="160" cy="113" r="10" stroke="#d8bf94" stroke-width="3"/>
+          <path d="M160 92V76M150 76h20" stroke="#c2a06a" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- level staff -->
+          <path d="M248 84v152M240 84h16M240 112h16M240 140h16M240 168h16M240 196h16" stroke="#7d8c5c" stroke-width="3" stroke-linecap="round" stroke-opacity=".75"/>
+          <!-- measurement line -->
+          <path d="M210 106h30" stroke="#c2a06a" stroke-width="2.5" stroke-dasharray="6 6" stroke-opacity=".8"/>
+          <path d="M52 246h216" stroke="#c2a06a" stroke-width="2" stroke-opacity=".25"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>نبذة</h2><span class="line"></span></div>
+      <div class="bio-wrap">
+      <div class="prose reveal" id="bio">
+        <p>محمد شمس الدين — خريج آداب قسم نظم ومعلومات جغرافية من محافظة سوهاج.</p>
+        <p>عملت أدوات مساحة بسيطة بتوفّر وقت اللي بيشتغل في الموقع:</p>
+        <ul class="bio-list">
+          <li>حاسبة الحفر والردم ومناسيب المواسير — بتطلّع القراءة على القامة على طول.</li>
+          <li>محاكي سوكيا 102 — كل شاشات الجهاز وقوائمه، للتدريب قبل النزول للموقع.</li>
+        </ul>
+        <p>كل الأدوات مجانية، ومتاحة لأي حد محتاجها.</p>
+        <p>وبحب البرمجة والإلكترونيات، ودايمًا بجرّب أعمل حاجات جديدة بنفسي.</p>
+      </div>
+      <figure class="portrait reveal">
+        <img src="photo.jpg" alt="محمد شمس الدين" width="700" height="700">
+      </figure>
+      </div>
+      <ul class="facts reveal">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10M12 13 6 21M12 13l6 8M7 7h10"/><circle cx="12" cy="6" r="2.5"/></svg>
+          <div><b>الجهاز</b><span>توتال ستيشن سوكيا 102</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 1-5.2 5.2l-6 6 2.6 2.6 6-6a4 4 0 0 1 5.2-5.2l-2.3 2.3 2.4 2.4 2.3-2.3Z"/></svg>
+          <div><b>الأدوات</b><span>مجانية لكل من يحتاجها</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>الأدوات المجانية</h2><span class="line"></span></div>
+      <p class="sec-note reveal">أدوات تعمل على أندرويد، ونسخة ويب تفتح من المتصفح مباشرة.</p>
+      <div class="tools">
+        <article class="tool reveal">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18"/><path d="M6 18V9l6 3 6-3v9"/><path d="M9 12v6M15 12v6"/><path d="M3 21h18" stroke-opacity=".4"/></svg>
+          </div>
+          <h3>حاسبة الحفر والردم ومناسيب المواسير</h3>
+          <p>تحسب كميات الحفر والردم ومناسيب قاع المواسير، وتُخرِج النتيجة في صورة القراءة على القامة مباشرة بدل المنسوب — جاهزة للاستخدام في الميدان.</p>
+          <div class="foot">
+            <span class="chip">للطلب: واتساب</span>
+            <span class="chip ghost">أندرويد + ويب</span>
+          </div>
+        </article>
+        <article class="tool reveal">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="10" rx="2.5"/><path d="M12 15v5M9 20h6"/><path d="M8 8h8M8 11h4"/><circle cx="16.5" cy="10.5" r="1.2"/></svg>
+          </div>
+          <h3>محاكي سوكيا 102</h3>
+          <p>محاكي لجهاز سوكيا 102: شاشات الجهاز وقوائمه الداخلية بنفس ترتيب الجهاز، للتدريب على خطوات القوائم قبل العمل الميداني.</p>
+          <div class="foot">
+            <span class="chip">للطلب: واتساب</span>
+            <span class="chip ghost">أندرويد + ويب</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>تواصل</h2><span class="line"></span></div>
+      <div class="contact reveal">
+        <p>لطلب أي من الأدوات أو للاستفسار، التواصل على واتساب.</p>
+        <div class="contact-actions">
+        <div class="phone-slot">
+          <span class="label">واتساب / موبايل</span>
+          <a class="value" href="https://wa.me/201006258567" target="_blank" rel="noopener" dir="ltr">0100 625 8567</a>
+        </div>
+        <a class="wa-btn" href="https://wa.me/201006258567" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.73.45 3.42 1.32 4.9L2 22l5.4-1.42a9.8 9.8 0 0 0 4.64 1.18h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm5.78 14.03c-.24.68-1.42 1.3-1.95 1.35-.53.05-1.02.24-3.45-.72-2.93-1.15-4.77-4.16-4.91-4.35-.14-.19-1.16-1.55-1.16-2.96 0-1.4.73-2.09 1-2.38.26-.29.57-.36.76-.36l.55.01c.18 0 .41-.07.64.49.24.58.8 1.98.87 2.12.07.14.12.31.02.5-.1.19-.15.31-.29.48l-.44.5c-.14.14-.29.3-.13.58.16.29.72 1.19 1.55 1.93 1.06.95 1.95 1.24 2.23 1.38.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.09 1.66.78 1.95.92.29.14.48.22.55.34.07.13.07.75-.17 1.43Z"/></svg>
+          تواصل على واتساب
+        </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="dedication">هذا العمل خالص لوجه الله تعالى</p>
+    <p class="dua">اللهم اجعله علمًا نافعًا وصدقةً جارية، وانفع به كل من يحتاجه.</p>
+    <p class="copy">محمد شمس الدين</p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  })();
+</script>
+</body>
+</html>
